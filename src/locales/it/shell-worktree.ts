@@ -251,7 +251,7 @@ export const IT: Record<string, string> = {
   Agents: 'Agenti',
   'chat AI agents: access, check and model': 'agenti AI della chat: accesso, verifica e modello',
   'Remote access': 'Accesso remoto',
-  'DamnedCloud: pair a phone and control the IDE remotely': "DamnedCloud: associa un telefono e controlla l'IDE da remoto",
+  'eco_: pair a phone and control the IDE remotely': "eco_: associa un telefono e controlla l'IDE da remoto",
   'settings pages': 'pagine delle impostazioni',
   'search settings': 'cerca nelle impostazioni',
   'search a settings page': 'cerca una pagina delle impostazioni',

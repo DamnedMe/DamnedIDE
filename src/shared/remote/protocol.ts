@@ -17,7 +17,7 @@ export const APP_LATEST_RELEASE_API = 'https://api.github.com/repos/DamnedMe/Dam
 
 export const PROTOCOL_VERSION = 1
 
-export const PRODUCT_NAME = 'DamnedIDE'
+export const PRODUCT_NAME = 'Ideal'
 export const REMOTE_PRODUCT_NAME = 'DamnedCloud'
 
 /** Custom URI scheme used by the mobile app for pairing deep links. */

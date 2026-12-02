@@ -142,7 +142,7 @@ export function PairingCard({ status, pairing, secondsLeft, busy, onGenerate }: 
       </div>
 
       {!ready ? (
-        <div style={TEXT}>{listening ? t('This installation of DamnedIDE does not include the webapp.') : t('Turn on the bridge first.')}</div>
+        <div style={TEXT}>{listening ? t('This installation of Ideal does not include the webapp.') : t('Turn on the bridge first.')}</div>
       ) : (
         <>
           <div style={{ display: 'flex', gap: '4px' }}>

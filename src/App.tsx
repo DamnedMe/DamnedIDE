@@ -194,7 +194,7 @@ export default function App() {
     }
   }
 
-  // Open a folder / file handed over by the OS ("Open with DamnedIDE"): a
+  // Open a folder / file handed over by the OS ("Open with Ideal"): a
   // directory becomes the repository, a file opens in the editor (.md straight
   // into the rendered preview).
   const handleOpenTarget = (target: { path: string; isDirectory: boolean }) => {
@@ -390,7 +390,7 @@ export default function App() {
   if (detachedPanel) {
     return (
       <AppShell
-        titleBar={<TitleBar title={`DamnedIDE — ${t(detachedPanel)}${repoPath ? ` · ${basenameOf(repoPath)}` : ''}`} onSettings={handleSettingsToggle} settingsActive={activePanel === 'settings'} />}
+        titleBar={<TitleBar title={`Ideal — ${t(detachedPanel)}${repoPath ? ` · ${basenameOf(repoPath)}` : ''}`} onSettings={handleSettingsToggle} settingsActive={activePanel === 'settings'} />}
         statusBar={null}
         contentPadding="6px 8px"
       >
@@ -548,21 +548,21 @@ function UpdateBanner() {
         <span>{message}</span>
         {restartFor && (
           <span style={{ fontSize: bannerText(9.5), color: 'var(--text-muted)', lineHeight: 1.5 }}>
-            {t('close the other DamnedIDE windows too: they still run the previous version')}
+            {t('close the other Ideal windows too: they still run the previous version')}
           </span>
         )}
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginLeft: 'auto', flexShrink: 0 }}>
         {restartFor ? (
           <button onClick={restart} style={buttonStyle}
-            title={t('restart DamnedIDE on version {version}', { version: restartFor })} data-tip-desc={t('relaunch the IDE on the installed version')}>
+            title={t('restart Ideal on version {version}', { version: restartFor })} data-tip-desc={t('relaunch the IDE on the installed version')}>
             {t('restart now')}
           </button>
         ) : !installing && (
           <button onClick={() => void install()} style={buttonStyle}
             title={st.managed
               ? t('install version {version} with the package manager (pkexec asks for the administrator password)', { version })
-              : t('install version {version}: DamnedIDE closes, updates and reopens', { version })}
+              : t('install version {version}: Ideal closes, updates and reopens', { version })}
             data-tip-desc={t('downloads the update when needed, then installs it')}>
             {t('install version {version}', { version })}
           </button>

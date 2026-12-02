@@ -161,7 +161,7 @@ export class RemoteService extends EventEmitter {
       tls: this.connection.tls,
       token,
       name: REMOTE_PRODUCT_NAME,
-      ide: `DamnedIDE ${this.deps.appVersion}`
+      ide: `Ideal ${this.deps.appVersion}`
     }
     const encoded = toBase64Url(JSON.stringify(payload))
     const url = `${LANDING_BASE}#${encoded}`

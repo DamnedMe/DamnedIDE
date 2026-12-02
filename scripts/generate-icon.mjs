@@ -1,6 +1,6 @@
-// Genera resources/icon.ico (16,32,48,64,128,256), resources/icon.png (512) e
-// resources/icons/<N>x<N>.png (set Linux) dal logo (PNG se presente, altrimenti
-// SVG). Esegui: node scripts/generate-icon.mjs
+// Genera resources/icon.ico (16,32,48,64,128,256), resources/icon.png (512),
+// src/assets/logo.png e resources/icons/<N>x<N>.png (set Linux) dal logo
+// src/assets/logo.svg (o logo.png se l'SVG manca). Esegui: node scripts/generate-icon.mjs
 //
 // Il set denominato NxN serve a electron-builder per installare le icone nelle
 // cartelle freedesktop corrette (hicolor/512x512/apps/...): con il solo
@@ -14,13 +14,13 @@ import sharp from 'sharp'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = join(root, 'resources')
 
-// prefer the PNG logo, fall back to the SVG
+// the SVG logo (Ideal) is the source of truth; logo.png is rendered from it
 let source
-for (const candidate of ['src/assets/logo.png', 'src/assets/intend-logo.svg']) {
+for (const candidate of ['src/assets/logo.svg', 'src/assets/logo.png']) {
   try { await stat(join(root, candidate)); source = join(root, candidate); break } catch { /* next */ }
 }
 if (!source) {
-  console.error('Nessun logo trovato (logo.png / intend-logo.svg)')
+  console.error('Nessun logo trovato (logo.svg / logo.png)')
   process.exit(1)
 }
 console.log('Fonte logo:', source)
@@ -32,7 +32,7 @@ const sizes = [16, 32, 48, 64, 128, 256]
 // PNG entries for the ICO (Vista+ supports PNG-compressed icons)
 const pngs = []
 for (const size of sizes) {
-  const buf = await sharp(source).resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer()
+  const buf = await sharp(source, { density: 600 }).resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer()
   pngs.push({ size, buf })
 }
 
@@ -63,7 +63,7 @@ const ico = Buffer.concat([header, entries, ...images])
 await writeFile(join(outDir, 'icon.ico'), ico)
 
 // 512px PNG for linux/mac + electron-builder fallback
-const png512 = await sharp(source).resize(512, 512, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer()
+const png512 = await sharp(source, { density: 600 }).resize(512, 512, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer()
 await writeFile(join(outDir, 'icon.png'), png512)
 
 // Freedesktop icon set for the Linux packages: the filename carries the size,
@@ -72,8 +72,14 @@ const linuxSizes = [16, 24, 32, 48, 64, 128, 256, 512]
 const iconsDir = join(outDir, 'icons')
 await mkdir(iconsDir, { recursive: true })
 for (const size of linuxSizes) {
-  const buf = await sharp(source).resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer()
+  const buf = await sharp(source, { density: 600 }).resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer()
   await writeFile(join(iconsDir, `${size}x${size}.png`), buf)
 }
 
 console.log(`OK: resources/icon.ico ${ico.length} bytes; resources/icon.png ${png512.length} bytes; resources/icons (${linuxSizes.join(', ')})`)
+
+// The renderer's raster logo (status bar) follows the SVG too.
+if (source.endsWith('.svg')) {
+  await writeFile(join(root, 'src/assets/logo.png'), png512)
+  console.log('OK: src/assets/logo.png (512)')
+}

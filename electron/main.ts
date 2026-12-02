@@ -79,7 +79,7 @@ function appIcon(): Electron.NativeImage {
   return image.isEmpty() ? nativeImage.createFromPath(join(app.getAppPath(), 'resources', 'icon.png')) : image
 }
 
-// ─── Open with DamnedIDE (folder / .md from Explorer, `damned-ide <path>`) ────
+// ─── Open with Ideal (folder / .md from Explorer, `damned-ide <path>`) ────
 let pendingOpenTarget: OpenTarget | null = null
 
 function argvOpenTarget(argv: string[]): OpenTarget | null {
@@ -106,7 +106,7 @@ function sendToRenderer(channel: string, payload: unknown): void {
 }
 
 // Multiple instances are allowed on purpose (one per repository/project): no
-// single-instance lock. A launch with a path ("Open with DamnedIDE", the
+// single-instance lock. A launch with a path ("Open with Ideal", the
 // installer's folder context menu, `damned-ide <path>`) opens that path in the
 // new instance through the argv handling below.
 //
@@ -789,7 +789,7 @@ function registerIpcHandlers(
     unwatchRoot(root)
   })
 
-  // ─── Open with DamnedIDE: the path passed at launch (folder / .md) ──────────
+  // ─── Open with Ideal: the path passed at launch (folder / .md) ──────────
   ipcMain.handle('app:initialTarget', () => {
     const target = pendingOpenTarget
     pendingOpenTarget = null
@@ -952,7 +952,7 @@ function registerMcpServerIpc(remote: RemoteService, claude: ClaudeService): Mcp
         defaultId: 0,
         cancelId: 0,
         noLink: true,
-        title: 'DamnedIDE · agente MCP',
+        title: 'Ideal · agente MCP',
         message: `Un agente chiede: ${challenge.summary}`,
         detail: challenge.details
       }

@@ -1,13 +1,15 @@
 <div align="center">
 
+<img src="src/assets/logo.svg" alt="" width="112">
+
 <pre>
 
-   ██████╗  █████╗ ███╗   ███╗███╗   ██╗███████╗██████╗ ██╗██████╗ ███████╗
-   ██╔══██╗██╔══██╗████╗ ████║████╗  ██║██╔════╝██╔══██╗██║██╔══██╗██╔════╝
-   ██║  ██║███████║██╔████╔██║██╔██╗ ██║█████╗  ██║  ██║██║██║  ██║█████╗
-   ██║  ██║██╔══██║██║╚██╔╝██║██║╚██╗██║██╔══╝  ██║  ██║██║██║  ██║██╔══╝
-   ██████╔╝██║  ██║██║ ╚═╝ ██║██║ ╚████║███████╗██████╔╝██║██████╔╝███████╗
-   ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝╚═╝  ╚═══╝╚══════╝╚═════╝ ╚═╝╚═════╝ ╚══════╝
+   ██╗██████╗ ███████╗ █████╗ ██╗
+   ██║██╔══██╗██╔════╝██╔══██╗██║
+   ██║██║  ██║█████╗  ███████║██║
+   ██║██║  ██║██╔══╝  ██╔══██║██║
+   ██║██████╔╝███████╗██║  ██║███████╗ ██████╗
+   ╚═╝╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝ ╚═════╝
 
 </pre>
 
@@ -27,7 +29,7 @@
 
 ## 🔮 Il concept
 
-**DamnedIDE** nasce per lo sviluppatore **.NET** che vuole un IDE **veloce da avviare**, **comodo da usare** e **senza limitazioni** — un'alternativa open source a Visual Studio, pensata attorno a un flusso di lavoro reale: *branch, worktree, Pull Request e query al database senza mai lasciare l'editor*.
+**Ideal** (già DamnedIDE) nasce per lo sviluppatore **.NET** che vuole un IDE **veloce da avviare**, **comodo da usare** e **senza limitazioni** — un'alternativa open source a Visual Studio, pensata attorno a un flusso di lavoro reale: *branch, worktree, Pull Request e query al database senza mai lasciare l'editor*.
 
 > ⚡ *"Se serve fare una cosa in più di tre click, probabilmente stiamo sbagliando."*
 
@@ -182,15 +184,15 @@ npm run package
 
 Gli aggiornamenti OTA richiedono una versione installata tramite un installer prodotto da una GitHub Release. Il pacchetto macOS viene pubblicato anche in formato `zip`, usato da `electron-updater` per l'aggiornamento automatico.
 
-**Più finestre aperte.** Ogni finestra di DamnedIDE è un processo a sé, ma la cache degli aggiornamenti di `electron-updater` è una sola (`%LOCALAPPDATA%\damned-ide-updater\pending`, `~/.cache/damned-ide-updater/pending`): una seconda istanza che la ricontrolla può svuotarla e cancellare l'installer scaricato dalla prima ("Impossibile trovare il file …\pending\DamnedIDE-Setup-x.exe"). Per questo gli aggiornamenti li gestisce **una sola istanza alla volta**, quella che tiene `updater.lock` nella cartella dati dell'app; le altre mostrano "un'altra finestra di DamnedIDE gestisce gli aggiornamenti" e subentrano da sole (o con *verifica aggiornamenti*) quando quella si chiude. Prima di installare da un file in cache l'IDE controlla che esista: se manca non installa, lo riscarica e lo dice.
+**Più finestre aperte.** Ogni finestra di Ideal è un processo a sé, ma la cache degli aggiornamenti di `electron-updater` è una sola (`%LOCALAPPDATA%\damned-ide-updater\pending`, `~/.cache/damned-ide-updater/pending`): una seconda istanza che la ricontrolla può svuotarla e cancellare l'installer scaricato dalla prima ("Impossibile trovare il file …\pending\DamnedIDE-Setup-x.exe"). Per questo gli aggiornamenti li gestisce **una sola istanza alla volta**, quella che tiene `updater.lock` nella cartella dati dell'app; le altre mostrano "un'altra finestra di Ideal gestisce gli aggiornamenti" e subentrano da sole (o con *verifica aggiornamenti*) quando quella si chiude. Prima di installare da un file in cache l'IDE controlla che esista: se manca non installa, lo riscarica e lo dice.
 
 **Log.** Controlli, versioni, download, comando di installazione, codice di uscita, coda dell'output e verifica finiscono in `logs/updater.log` nella cartella dati dell'app (una riga per evento con data ISO e pid dell'istanza; oltre 1 MB passa a `updater.old.log`). Quando un'installazione fallisce le impostazioni mostrano il percorso con il pulsante per copiarlo.
 
 Su Linux `electron-updater` sceglie l'updater in base a `resources/package-type`:
 - **AppImage** — si aggiorna da solo (richiede FUSE 2: su Arch installa `fuse2`, oppure avvia con `--appimage-extract-and-run`);
-- **.deb / .pacman / .rpm** — l'IDE **scarica il pacchetto della distribuzione** (il feed `latest-linux.yml` lo include), ne copia una versione leggibile in una cartella nuova sotto `/tmp` (root e la sandbox di pacman non sempre leggono `~/.cache`) e la installa con `pkexec /usr/bin/pacman -U --noconfirm --overwrite '*'` (più `--disable-sandbox` solo se `pacman -Uh` lo elenca) / `pkexec dpkg -i` / `pkexec rpm -Uvh`: polkit mostra la richiesta di password, l'installazione è asincrona e l'app non si blocca (electron-updater non viene mai usato per installare). Dopo l'uscita 0 l'IDE **verifica la versione installata** (`pacman -Q damned-ide`, `dpkg-query -W -f='${Version}' damned-ide`, `rpm -q --qf '%{VERSION}' damned-ide`): se non è quella attesa lo segnala ("il gestore pacchetti non ha installato la X …") invece di dichiararla installata. A installazione riuscita compare **riavvia ora**; le altre finestre di DamnedIDE vanno chiuse anche loro, perché usano ancora la versione precedente. Se il feed non contiene il pacchetto, le impostazioni ripiegano sull'aggiornamento manuale (`sudo pacman -U damned-ide-<versione>.pacman`).
+- **.deb / .pacman / .rpm** — l'IDE **scarica il pacchetto della distribuzione** (il feed `latest-linux.yml` lo include), ne copia una versione leggibile in una cartella nuova sotto `/tmp` (root e la sandbox di pacman non sempre leggono `~/.cache`) e la installa con `pkexec /usr/bin/pacman -U --noconfirm --overwrite '*'` (più `--disable-sandbox` solo se `pacman -Uh` lo elenca) / `pkexec dpkg -i` / `pkexec rpm -Uvh`: polkit mostra la richiesta di password, l'installazione è asincrona e l'app non si blocca (electron-updater non viene mai usato per installare). Dopo l'uscita 0 l'IDE **verifica la versione installata** (`pacman -Q damned-ide`, `dpkg-query -W -f='${Version}' damned-ide`, `rpm -q --qf '%{VERSION}' damned-ide`): se non è quella attesa lo segnala ("il gestore pacchetti non ha installato la X …") invece di dichiararla installata. A installazione riuscita compare **riavvia ora**; le altre finestre di Ideal vanno chiuse anche loro, perché usano ancora la versione precedente. Se il feed non contiene il pacchetto, le impostazioni ripiegano sull'aggiornamento manuale (`sudo pacman -U damned-ide-<versione>.pacman`).
 
-**Aggiornamento alla 0.0.23 (una tantum).** Lo esegue ancora l'updater della versione installata (0.0.22 o precedente), che non ha questi controlli: lock tra le finestre, copia in `/tmp`, verifica della versione e log arrivano con la 0.0.23 e valgono dagli aggiornamenti successivi. Windows: chiudi le altre finestre di DamnedIDE prima di installare. Linux pacman: installa la 0.0.23 a mano scaricando prima il file, `curl -fLO https://github.com/DamnedMe/DamnedIDE/releases/download/v0.0.23/damned-ide-0.0.23.pacman`, poi `sudo pacman -U --overwrite '*' ./damned-ide-0.0.23.pacman`, e controlla con `pacman -Q damned-ide`. Non passare l'URL direttamente a `pacman -U`: per un URL vale `RemoteFileSigLevel` (firma obbligatoria) e il pacchetto non è firmato, quindi pacman fallisce cercando `….pacman.sig` (404); per un file locale vale `LocalFileSigLevel = Optional`, il default di Arch e CachyOS, ed è anche il modo in cui installa l'updater dell'IDE. Dalla 0.0.23 in poi vale l'updater dell'IDE.
+**Aggiornamento alla 0.0.23 (una tantum).** Lo esegue ancora l'updater della versione installata (0.0.22 o precedente), che non ha questi controlli: lock tra le finestre, copia in `/tmp`, verifica della versione e log arrivano con la 0.0.23 e valgono dagli aggiornamenti successivi. Windows: chiudi le altre finestre di Ideal prima di installare. Linux pacman: installa la 0.0.23 a mano scaricando prima il file, `curl -fLO https://github.com/DamnedMe/DamnedIDE/releases/download/v0.0.23/damned-ide-0.0.23.pacman`, poi `sudo pacman -U --overwrite '*' ./damned-ide-0.0.23.pacman`, e controlla con `pacman -Q damned-ide`. Non passare l'URL direttamente a `pacman -U`: per un URL vale `RemoteFileSigLevel` (firma obbligatoria) e il pacchetto non è firmato, quindi pacman fallisce cercando `….pacman.sig` (404); per un file locale vale `LocalFileSigLevel = Optional`, il default di Arch e CachyOS, ed è anche il modo in cui installa l'updater dell'IDE. Dalla 0.0.23 in poi vale l'updater dell'IDE.
 
 I pacchetti Linux dipendono solo da librerie presenti nei repository ufficiali della relativa distribuzione (per Arch: `gtk3`, `nss`, `libsecret`, `libxslt`, `minizip`, `libxtst`, `xdg-utils`, …).
 

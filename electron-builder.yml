@@ -48,6 +48,9 @@ asarUnpack:
 # dev and packaged run the same Electron 28, so reuse the compiled binaries as-is
 npmRebuild: false
 nsis:
+  # The brand is Ideal; productName (exe, install folder, userData) stays DamnedIDE
+  # so updates and existing settings keep working.
+  shortcutName: Ideal
   oneClick: false
   allowToChangeInstallationDirectory: true
   installerIcon: resources/icon.ico
@@ -62,6 +65,9 @@ linux:
   # installa le icone in hicolor/<NxN>/apps/. Con un singolo PNG la dimensione
   # resta 0 e l'icona finisce in hicolor/0x0 (non visibile su Arch/GNOME/KDE).
   icon: resources/icons
+  # Name shown in the application menu (the package and binary keep their names)
+  desktop:
+    Name: Ideal
 # electron-builder derives the pacman dependencies from the ELF NEEDED entries,
 # which yields names that do not exist in the Arch repositories (http-parser,
 # libappindicator-gtk3, re2, snappy, libvpx, ffmpeg...). This is the Arch-valid

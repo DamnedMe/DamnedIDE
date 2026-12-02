@@ -6,7 +6,7 @@ import { useI18n, tr } from '../../i18n'
 import { Btn, Card, CardBody, Chip, Notice, PathText, Row, SubHeading, Toggle, inputStyle, ipcMessage, px } from './ui'
 
 /**
- * DamnedIDE as an MCP server (electron/services/mcp/mcp-server.service.ts): agents use the IDE's
+ * Ideal as an MCP server (electron/services/mcp/mcp-server.service.ts): agents use the IDE's
  * git, files, SQL connections, worktrees and release with the permissions chosen here; actions
  * the phone confirms are confirmed by the user in a desktop dialog. The AI chat's Claude gets it
  * by itself, any other MCP client is added with the command below.
@@ -105,7 +105,7 @@ export function McpServerPanel() {
             })}
           </div>
           <Notice tone="info" icon={<ShieldCheck size={12} />}>
-            {t('Discarding changes, removing a worktree, a query that changes data and a release to production are always confirmed by you in a DamnedIDE dialog. Files stay inside the open repository and worktree.')}
+            {t('Discarding changes, removing a worktree, a query that changes data and a release to production are always confirmed by you in a Ideal dialog. Files stay inside the open repository and worktree.')}
           </Notice>
         </CardBody>
       </Card>

@@ -1,4 +1,4 @@
-// The DamnedIDE features an agent sees as MCP tools: each tool is one command of the curated
+// The Ideal features an agent sees as MCP tools: each tool is one command of the curated
 // remote surface (electron/services/remote/commands.ts), so scopes, sandbox and confirmations
 // are the ones the DamnedCloud phone already has. Pure data + argument mapping, no electron.
 import { isAbsolute, resolve } from 'path'
@@ -22,7 +22,7 @@ export interface IdeTool {
 const str = (description: string) => ({ type: 'string', description })
 const bool = (description: string) => ({ type: 'boolean', description })
 const num = (description: string) => ({ type: 'number', description })
-const repoPath = str('Repository or worktree folder (default: the one open in DamnedIDE)')
+const repoPath = str('Repository or worktree folder (default: the one open in Ideal)')
 const obj = (properties: Record<string, unknown>, required?: string[]): IdeTool['inputSchema'] =>
   ({ type: 'object', properties, ...(required ? { required } : {}), additionalProperties: false })
 
@@ -32,24 +32,24 @@ const scope = { type: 'string', enum: ['be', 'fe', 'both'], description: 'BE rep
 export const IDE_TOOLS: IdeTool[] = [
   // ─── workspace ───
   { name: 'ide_workspace', cmd: 'workspace.state', readOnly: true, inputSchema: obj({}),
-    description: 'What is open in DamnedIDE: repository, selected worktree, active panel, file in the editor. Call it first: relative paths of the other tools resolve against the selected worktree (or the repository).' },
+    description: 'What is open in Ideal: repository, selected worktree, active panel, file in the editor. Call it first: relative paths of the other tools resolve against the selected worktree (or the repository).' },
   { name: 'ide_open_repository', cmd: 'workspace.setRepo', paths: ['repoPath'], inputSchema: obj({ repoPath: str('Folder of a git repository') }, ['repoPath']),
-    description: 'Open another repository in DamnedIDE (the desktop switches to it).' },
+    description: 'Open another repository in Ideal (the desktop switches to it).' },
   { name: 'ide_open_file', cmd: 'editor.open', paths: ['filePath'], fill: (root) => ({ rootPath: root }),
     inputSchema: obj({ filePath: str('File to show'), line: num('1-based line to reveal') }, ['filePath']),
-    description: 'Show a file in the DamnedIDE editor, scrolled to a line, so the user sees what you are talking about.' },
+    description: 'Show a file in the Ideal editor, scrolled to a line, so the user sees what you are talking about.' },
 
   // ─── worktrees ───
   { name: 'worktree_list', cmd: 'worktree.list', repo: true, readOnly: true, inputSchema: obj({ repoPath }),
     description: 'Git worktrees of the open repository (path, branch, head).' },
   { name: 'worktree_select', cmd: 'workspace.openWorktree', paths: ['path'], inputSchema: obj({ path: str('Worktree folder') }, ['path']),
-    description: 'Select a worktree in DamnedIDE (it becomes the active root).' },
+    description: 'Select a worktree in Ideal (it becomes the active root).' },
   { name: 'worktree_add', cmd: 'worktree.add', repo: true, paths: ['path'],
     inputSchema: obj({ branch: str('New branch name'), path: str('Folder of the new worktree'), base: str('Base branch (default: current HEAD)'), repoPath }, ['branch', 'path']),
     description: 'Create a git worktree on a new branch.' },
   { name: 'worktree_remove', cmd: 'worktree.remove', repo: true, paths: ['worktreePath'],
     inputSchema: obj({ worktreePath: str('Worktree folder to remove'), repoPath }, ['worktreePath']),
-    description: 'Remove a worktree; refused with uncommitted changes or unpushed commits. The user confirms it in DamnedIDE.' },
+    description: 'Remove a worktree; refused with uncommitted changes or unpushed commits. The user confirms it in Ideal.' },
 
   // ─── git ───
   { name: 'git_changes', cmd: 'git.porcelain', repo: true, readOnly: true, inputSchema: obj({ repoPath }),
@@ -72,7 +72,7 @@ export const IDE_TOOLS: IdeTool[] = [
   { name: 'git_push', cmd: 'git.push', repo: true, inputSchema: obj({ repoPath }), description: 'Push the current branch.' },
   { name: 'git_discard', cmd: 'git.discard', repo: true,
     inputSchema: obj({ file: str('File relative to the repository'), staged: bool('Also unstage it'), untracked: bool('The file is untracked: delete it'), repoPath }, ['file']),
-    description: 'Discard the changes to a file. The user confirms it in DamnedIDE.' },
+    description: 'Discard the changes to a file. The user confirms it in Ideal.' },
 
   // ─── files (sandboxed to the open repository and worktree) ───
   { name: 'file_read', cmd: 'fs.read', paths: ['file'], readOnly: true, inputSchema: obj({ file: str('File path') }, ['file']),
@@ -90,7 +90,7 @@ export const IDE_TOOLS: IdeTool[] = [
 
   // ─── SQL (connections open on the desktop; credentials never leave it) ───
   { name: 'sql_connections', cmd: 'sql.connections', readOnly: true, inputSchema: obj({}),
-    description: 'SQL Server connections open in DamnedIDE (id, label, server, database).' },
+    description: 'SQL Server connections open in Ideal (id, label, server, database).' },
   { name: 'sql_databases', cmd: 'sql.databases', readOnly: true, inputSchema: obj({ connectionId: str('Connection id') }, ['connectionId']),
     description: 'Databases of a connection.' },
   { name: 'sql_tables', cmd: 'sql.tables', readOnly: true, inputSchema: obj({ connectionId: str('Connection id'), database: str('Database') }, ['connectionId', 'database']),
@@ -103,7 +103,7 @@ export const IDE_TOOLS: IdeTool[] = [
     description: 'T-SQL definition of a view, procedure or function.' },
   { name: 'sql_query', cmd: 'sql.query',
     inputSchema: obj({ connectionId: str('Connection id'), query: str('T-SQL batch'), database: str('Database to run it in'), maxRows: num('Rows per result set (at most 10000)') }, ['connectionId', 'query']),
-    description: 'Run T-SQL on an open connection. A query that changes data or schema is confirmed by the user in DamnedIDE.' },
+    description: 'Run T-SQL on an open connection. A query that changes data or schema is confirmed by the user in Ideal.' },
 
   // ─── release (Azure DevOps, as the desktop Release panel) ───
   { name: 'release_state', cmd: 'release.state', repo: true, readOnly: true, inputSchema: obj({ repoPath }),
@@ -112,10 +112,10 @@ export const IDE_TOOLS: IdeTool[] = [
     description: 'What a promotion would bring: branches, commits, work items and active PRs of each repository.' },
   { name: 'release_create', cmd: 'release.create', repo: true,
     inputSchema: obj({ stage: { ...stage, enum: ['dev-qa', 'qa-prod'] }, scope, autoComplete: bool('Arm auto-complete (branch policies are never bypassed)'), excluded: { type: 'array', items: { type: 'string' }, description: 'Work items not to link, as "BE:1234"' }, repoPath }, ['stage', 'scope']),
-    description: 'Create the promotion pull requests (develop → qa or qa → prod). qa → prod is confirmed by the user in DamnedIDE.' },
+    description: 'Create the promotion pull requests (develop → qa or qa → prod). qa → prod is confirmed by the user in Ideal.' },
   { name: 'release_chain_start', cmd: 'release.chainStart', repo: true,
     inputSchema: obj({ scope, autoComplete: bool('Arm auto-complete on the PRs the chain creates'), excluded: { type: 'array', items: { type: 'string' }, description: 'Work items not to link, as "BE:1234"' }, repoPath }, ['scope']),
-    description: 'Start the chain develop → qa → prod: DamnedIDE creates each qa → prod PR when its develop → qa one is completed. Confirmed by the user. ' +
+    description: 'Start the chain develop → qa → prod: Ideal creates each qa → prod PR when its develop → qa one is completed. Confirmed by the user. ' +
       'When the user writes "allinea prod", follow the allinea_prod workflow (server instructions): ask BE, FE or both first, then start it with autoComplete true.' },
   { name: 'release_chain_cancel', cmd: 'release.chainCancel', inputSchema: obj({ id: str('Chain id (release_state)') }, ['id']),
     description: 'Stop a release chain; the PRs already created stay in Azure DevOps.' }
@@ -135,8 +135,8 @@ export const ALLINEA_PROD_STEPS = [
     'Also mention any chain already running for the project. Wait for the answer: never pick the side yourself.',
   'Call release_preview with stage "dev-qa-prod" and the chosen scope, and summarise per repository the branches ' +
     '(develop → qa → prod) and how many commits and work items it brings; report errors, warnings and repositories already followed by a chain.',
-  'Call release_chain_start with the chosen scope and autoComplete true. DamnedIDE asks the user to confirm it on the desktop.',
-  'Report the PRs created and the chain: DamnedIDE creates each qa → prod PR, with auto-complete armed, once its develop → qa PR is completed. ' +
+  'Call release_chain_start with the chosen scope and autoComplete true. Ideal asks the user to confirm it on the desktop.',
+  'Report the PRs created and the chain: Ideal creates each qa → prod PR, with auto-complete armed, once its develop → qa PR is completed. ' +
     'Branch policies are never bypassed; a PR Azure DevOps did not arm (notArmed / qaNoAutoComplete) must be completed by hand.'
 ]
 
@@ -160,7 +160,7 @@ export const IDE_PROMPTS: IdePrompt[] = [
     name: 'allinea_prod',
     title: 'Allinea prod',
     description: 'Promote develop → qa → prod with auto-complete: asks BE, FE or both (showing the current repositories), then starts the chain.',
-    arguments: [{ name: 'scope', description: 'be, fe or both; omitted: DamnedIDE asks', required: false }],
+    arguments: [{ name: 'scope', description: 'be, fe or both; omitted: Ideal asks', required: false }],
     text: (args) => {
       const scope = String(args.scope ?? '').trim().toLowerCase()
       const steps = scopeLabel[scope]
@@ -169,13 +169,13 @@ export const IDE_PROMPTS: IdePrompt[] = [
           ? `The user chose ${scopeLabel[scope]} (scope "${scope}"): show the current repositories ("BE: <be>", "FE: <fe>") as a recap, do not ask again.`
           : s)
         : ALLINEA_PROD_STEPS
-      return 'allinea prod: run the DamnedIDE release chain develop → qa → prod with auto-complete.\n' +
+      return 'allinea prod: run the Ideal release chain develop → qa → prod with auto-complete.\n' +
         steps.map((s, i) => `${i + 1}. ${s}`).join('\n')
     }
   }
 ]
 
-/** Root the agent works in: the worktree selected in DamnedIDE, else the open repository. */
+/** Root the agent works in: the worktree selected in Ideal, else the open repository. */
 export function activeRoot(ws: { repoPath: string | null; selectedWorktree: string | null }): string | null {
   return ws.selectedWorktree || ws.repoPath
 }

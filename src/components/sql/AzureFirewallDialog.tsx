@@ -128,7 +128,7 @@ export function AzureFirewallDialog({ request, onClose }: { request: AzureFirewa
 
         {phase.kind === 'ask' && (
           <div style={text}>
-            {t('The firewall of {server} does not let in the IP {ip} this computer has on this network. DamnedIDE can add a rule for it with your Azure account (the Azure CLI or PowerShell login if there is one, otherwise a sign-in in the browser). The account needs the SQL Server Contributor or Contributor role on the server; the rule keeps one name per computer, so a new IP replaces the previous one.', { server: serverName, ip: block.ip })}
+            {t('The firewall of {server} does not let in the IP {ip} this computer has on this network. Ideal can add a rule for it with your Azure account (the Azure CLI or PowerShell login if there is one, otherwise a sign-in in the browser). The account needs the SQL Server Contributor or Contributor role on the server; the rule keeps one name per computer, so a new IP replaces the previous one.', { server: serverName, ip: block.ip })}
           </div>
         )}
 

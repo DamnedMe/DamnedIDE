@@ -807,7 +807,7 @@ export function PromotionPanel({ repoPath }: { repoPath: string | null }) {
                 <div style={sectionTitleStyle}>
                   <Link2 size={11} /> {t('running chains')}
                   <span style={{ fontWeight: 400, textTransform: 'none', letterSpacing: 0 }}>
-                    · {t('followed by DamnedIDE every 30 s, even after a restart')}
+                    · {t('followed by Ideal every 30 s, even after a restart')}
                   </span>
                 </div>
                 {projectChains.map(renderChain)}

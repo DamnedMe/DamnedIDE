@@ -1,4 +1,4 @@
-// Self-check for DamnedIDE as an MCP server (electron/services/mcp/mcp-server.service.ts): the real
+// Self-check for Ideal as an MCP server (electron/services/mcp/mcp-server.service.ts): the real
 // HTTP listener on 127.0.0.1, driven as an MCP client would, with a fake command surface and a
 // fake confirmation dialog. Settings and the agent config live in a temp dir.
 // Run: node --experimental-strip-types scripts/mcp-server.check.ts
@@ -97,7 +97,7 @@ assert.equal((await fetch(`http://127.0.0.1:${port}/mcp`, { headers: { Authoriza
 
 const init = await rpc('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'check', version: '1' } })
 assert.equal(init.result.protocolVersion, '2025-03-26')
-assert.equal(init.result.serverInfo.name, 'DamnedIDE')
+assert.equal(init.result.serverInfo.name, 'Ideal')
 assert.ok(init.result.capabilities.tools)
 assert.equal((await post({ jsonrpc: '2.0', method: 'notifications/initialized' })).status, 202, 'a notification gets no answer')
 assert.equal((await rpc('initialize', { protocolVersion: '1999-01-01' })).result.protocolVersion, '2025-06-18', 'an unknown version gets the latest')
@@ -146,7 +146,7 @@ assert.deepEqual(calls.map(c => c.args.confirm), [undefined, 'ch1'], 'retried wi
 answer = false
 calls.length = 0
 const declined = (await rpc('tools/call', { name: 'git_discard', arguments: { file: 'a.ts', confirm: 'ch1' } })).result
-assert.deepEqual([declined.isError, declined.content[0].text], [true, 'the user declined this action in DamnedIDE'])
+assert.deepEqual([declined.isError, declined.content[0].text], [true, 'the user declined this action in Ideal'])
 assert.deepEqual(calls.map(c => c.args.confirm), [undefined], 'nothing runs after a refusal; the forged id was dropped')
 
 // batch

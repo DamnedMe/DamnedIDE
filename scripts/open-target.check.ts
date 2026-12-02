@@ -1,4 +1,4 @@
-// Self-check for "Open with DamnedIDE" argv resolution.
+// Self-check for "Open with Ideal" argv resolution.
 // Run: node --experimental-strip-types scripts/open-target.check.ts
 import assert from 'node:assert/strict'
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'

@@ -14,8 +14,8 @@ import type { UpdateLog } from './update-log'
 
 export type NativePackageType = 'pacman' | 'deb' | 'rpm'
 
-/** Name of the installed distro package (= electron-builder `extraMetadata.name`, unchanged by the rename to Ideal). */
-export const NATIVE_PACKAGE_NAME = 'damned-ide'
+/** Name of the installed distro package (= package.json `name`). */
+export const NATIVE_PACKAGE_NAME = 'ideal'
 
 const PACMAN = '/usr/bin/pacman'
 
@@ -74,8 +74,8 @@ const VERSION_TOKEN = /^\d[\w.:~+-]*$/
 
 /**
  * Version printed by buildInstalledVersionQuery, null when the package is not
- * installed (pacman: `damned-ide 0.0.22-1`; dpkg-query/rpm: the bare version;
- * rpm prints "package damned-ide is not installed" on stdout).
+ * installed (pacman: `ideal 0.0.22-1`; dpkg-query/rpm: the bare version;
+ * rpm prints "package ideal is not installed" on stdout).
  */
 export function parseInstalledVersion(packageType: NativePackageType, stdout: string): string | null {
   const out = (stdout || '').trim()
@@ -177,7 +177,7 @@ export function runCapture(command: string[], timeoutMs: number): Promise<RunRes
  * pacman's sandbox can read /tmp, not always the user's ~/.cache.
  */
 export async function stagePackage(file: string): Promise<{ dir: string; file: string }> {
-  const dir = await mkdtemp(join(tmpdir(), 'damned-ide-update-'))
+  const dir = await mkdtemp(join(tmpdir(), 'ideal-update-'))
   await chmod(dir, 0o755)
   const staged = join(dir, basename(file))
   await copyFile(file, staged)

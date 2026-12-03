@@ -1,9 +1,5 @@
-appId: com.damned.ide
+appId: app.ideal.ide
 productName: Ideal
-# The Linux package keeps its old name: the in-app updater upgrades the installed
-# package (pacman -U / dpkg -i) and a renamed package would conflict with it.
-extraMetadata:
-  name: damned-ide
 directories:
   buildResources: resources
   output: dist

@@ -20,14 +20,11 @@ import {
 } from '../electron/services/update/linux-install.ts'
 import { createUpdateLog, formatLogLines, oldLogPath } from '../electron/services/update/update-log.ts'
 
-// electron-builder names the distro package after `extraMetadata.name` (kept `damned-ide`
-// through the rename to Ideal, so the installed package keeps upgrading in place)
-const builderYml = readFileSync(new URL('../electron-builder.yml', import.meta.url), 'utf8')
-const packagedName = /^extraMetadata:\s*\n\s+name:\s*(\S+)/m.exec(builderYml)?.[1]
-assert.equal(NATIVE_PACKAGE_NAME, packagedName, 'the distro package is named after extraMetadata.name')
+const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+assert.equal(NATIVE_PACKAGE_NAME, pkg.name, 'the distro package is named after package.json')
 
 // ─── install command ───
-const staged = '/tmp/damned-ide-update-abc/damned-ide-0.0.23.pacman'
+const staged = '/tmp/ideal-update-abc/ideal-0.0.23.pacman'
 assert.deepEqual(
   buildNativeInstallCommand('pacman', staged),
   ['/usr/bin/pkexec', '/usr/bin/pacman', '-U', '--noconfirm', '--overwrite', '*', staged],
@@ -61,17 +58,17 @@ assert.equal(pacmanSupportsDisableSandbox(splitFlagsHelp), false, '--disable-san
 assert.equal(pacmanSupportsDisableSandbox(''), false)
 
 // ─── installed-version verification ───
-assert.deepEqual(buildInstalledVersionQuery('pacman'), ['/usr/bin/pacman', '-Q', 'damned-ide'])
-assert.deepEqual(buildInstalledVersionQuery('deb'), ['dpkg-query', '-W', '-f=${Version}', 'damned-ide'])
-assert.deepEqual(buildInstalledVersionQuery('rpm'), ['rpm', '-q', '--qf', '%{VERSION}', 'damned-ide'])
+assert.deepEqual(buildInstalledVersionQuery('pacman'), ['/usr/bin/pacman', '-Q', 'ideal'])
+assert.deepEqual(buildInstalledVersionQuery('deb'), ['dpkg-query', '-W', '-f=${Version}', 'ideal'])
+assert.deepEqual(buildInstalledVersionQuery('rpm'), ['rpm', '-q', '--qf', '%{VERSION}', 'ideal'])
 
-assert.equal(parseInstalledVersion('pacman', 'damned-ide 0.0.22-1\n'), '0.0.22-1')
+assert.equal(parseInstalledVersion('pacman', 'ideal 0.0.22-1\n'), '0.0.22-1')
 assert.equal(parseInstalledVersion('pacman', ''), null, 'not installed: pacman prints the error on stderr')
 assert.equal(parseInstalledVersion('pacman', 'other-pkg 1.0.0-1'), null)
 assert.equal(parseInstalledVersion('deb', '0.0.22'), '0.0.22')
 assert.equal(parseInstalledVersion('deb', ''), null)
 assert.equal(parseInstalledVersion('rpm', '0.0.22'), '0.0.22')
-assert.equal(parseInstalledVersion('rpm', 'package damned-ide is not installed\n'), null)
+assert.equal(parseInstalledVersion('rpm', 'package ideal is not installed\n'), null)
 
 assert.equal(sameVersion('0.0.22-1', '0.0.22'), true, 'pacman/deb package release suffix')
 assert.equal(sameVersion('0.0.22', '0.0.22'), true)
@@ -82,7 +79,7 @@ assert.equal(sameVersion('0.0.2', '0.0.22'), false)
 assert.equal(sameVersion('', '0.0.22'), false)
 
 // ─── feed / errors ───
-assert.equal(feedCarriesPackage([{ url: 'Ideal-0.0.22.AppImage' }, { url: 'damned-ide-0.0.22.pacman' }], 'pacman'), true)
+assert.equal(feedCarriesPackage([{ url: 'Ideal-0.0.22.AppImage' }, { url: 'ideal-0.0.22.pacman' }], 'pacman'), true)
 assert.equal(feedCarriesPackage([{ url: 'Ideal-0.0.22.AppImage' }], 'pacman'), false)
 assert.equal(feedCarriesPackage(undefined, 'deb'), false)
 
@@ -97,7 +94,7 @@ const run = await runCapture([process.execPath, '-e', 'process.stdout.write("out
 assert.equal(run.code, 3)
 assert.equal(run.stdout, 'out')
 assert.equal(run.stderr, 'err')
-const missing = await runCapture(['damned-ide-no-such-command-xyz'], 20_000)
+const missing = await runCapture(['ideal-no-such-command-xyz'], 20_000)
 assert.equal(missing.code, null)
 assert.equal(missing.notFound, true)
 const slow = await runCapture([process.execPath, '-e', 'setTimeout(() => {}, 10000)'], 200)
@@ -106,12 +103,12 @@ assert.equal(slow.error, 'tempo scaduto')
 // ─── staging: a 0644 copy in a fresh 0755 dir under the system tmp ───
 const work = mkdtempSync(join(tmpdir(), 'damned-update-check-'))
 try {
-  const downloaded = join(work, 'damned-ide-0.0.23.pacman')
+  const downloaded = join(work, 'ideal-0.0.23.pacman')
   writeFileSync(downloaded, 'package bytes')
   const copy = await stagePackage(downloaded)
   try {
     assert.equal(dirname(copy.file), copy.dir)
-    assert.ok(copy.dir.startsWith(join(tmpdir(), 'damned-ide-update-')))
+    assert.ok(copy.dir.startsWith(join(tmpdir(), 'ideal-update-')))
     assert.equal(readFileSync(copy.file, 'utf8'), 'package bytes')
     if (process.platform !== 'win32') {
       assert.equal(statSync(copy.dir).mode & 0o777, 0o755)

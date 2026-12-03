@@ -22,8 +22,6 @@ export const REMOTE_PRODUCT_NAME = 'eco_'
 
 /** Custom URI scheme used by the mobile app for pairing deep links. */
 export const DEEP_LINK_SCHEME = 'idealeco'
-/** Scheme of the pairing links before the rename (DamnedCloud): the app still opens them. */
-export const LEGACY_DEEP_LINK_SCHEME = 'damnedcloud'
 
 // ─── Capabilities granted to a paired device ────────────────────────────────
 

@@ -460,7 +460,7 @@ export class AdoService {
 
   // Explicit override reason for completions that would otherwise be blocked by
   // branch policies that aren't passing (required reviewers/builds, etc.).
-  private readonly bypassReason = 'Completata da DamnedIDE (chiusura worktree) — bypass policy esplicito'
+  private readonly bypassReason = 'Completata da Ideal (chiusura worktree) — bypass policy esplicito'
 
   async completePr(project: string, repo: string, prId: number, sourceCommitId: string, deleteSourceBranch = true): Promise<boolean> {
     const url = `${this.baseUrl}/${project}/_apis/git/repositories/${repo}/pullrequests/${prId}?api-version=7.0`

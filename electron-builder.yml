@@ -1,5 +1,5 @@
-appId: com.damned.ide
-productName: DamnedIDE
+appId: app.ideal.ide
+productName: Ideal
 directories:
   buildResources: resources
   output: dist
@@ -16,7 +16,7 @@ files:
 extraResources:
   - from: resources/licenses
     to: licenses
-  # DamnedCloud LAN webapp (scripts/build-cloud-web.mjs), served by the remote bridge
+  # eco_ LAN webapp (scripts/build-cloud-web.mjs), served by the remote bridge
   - from: resources/cloud-web
     to: cloud-web
 # afterPack hook: labels the package for electron-updater (only when the
@@ -29,7 +29,7 @@ beforePack: scripts/before-pack.cjs
 publish:
   provider: github
   owner: DamnedMe
-  repo: DamnedIDE
+  repo: Ideal
 win:
   target:
     - nsis
@@ -62,6 +62,7 @@ linux:
   # installa le icone in hicolor/<NxN>/apps/. Con un singolo PNG la dimensione
   # resta 0 e l'icona finisce in hicolor/0x0 (non visibile su Arch/GNOME/KDE).
   icon: resources/icons
+  executableName: ideal
 # electron-builder derives the pacman dependencies from the ELF NEEDED entries,
 # which yields names that do not exist in the Arch repositories (http-parser,
 # libappindicator-gtk3, re2, snappy, libvpx, ffmpeg...). This is the Arch-valid

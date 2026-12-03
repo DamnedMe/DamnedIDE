@@ -1,4 +1,4 @@
-// Self-check for the release over the DamnedCloud bridge: ReleaseService
+// Self-check for the release over the eco_ bridge: ReleaseService
 // (electron/services/ado/release.service.ts) with a fake Azure DevOps, store and chain service,
 // then the release.* commands of RemoteCommands (scopes, confirmation). Azure DevOps is never called.
 // Run: node --experimental-strip-types scripts/release-remote.check.ts

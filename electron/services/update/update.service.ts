@@ -58,8 +58,8 @@ export interface InstallLatestResult extends InstallResult {
 
 type LinuxPackageType = 'appimage' | 'deb' | 'pacman' | 'rpm' | 'unknown'
 
-const OWNER_ELSEWHERE_ERROR = "un'altra finestra di DamnedIDE sta gestendo l'aggiornamento: usa quella o chiudila"
-const MISSING_DOWNLOAD_ERROR = "il file dell'aggiornamento scaricato non c'è più (rimosso da un'altra finestra di DamnedIDE?): lo riscarico, riprova tra poco"
+const OWNER_ELSEWHERE_ERROR = "un'altra finestra di Ideal sta gestendo l'aggiornamento: usa quella o chiudila"
+const MISSING_DOWNLOAD_ERROR = "il file dell'aggiornamento scaricato non c'è più (rimosso da un'altra finestra di Ideal?): lo riscarico, riprova tra poco"
 
 /**
  * Package format of the running Linux build, from the `package-type` file the

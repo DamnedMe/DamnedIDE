@@ -179,7 +179,7 @@ export const IT: Record<string, string> = {
   port: 'porta',
   'local port of the server (1024-65535)': 'porta locale del server (1024-65535)',
   'permissions of the agents': 'permessi degli agenti',
-  'Discarding changes, removing a worktree, a query that changes data and a release to production are always confirmed by you in a DamnedIDE dialog. Files stay inside the open repository and worktree.': 'Scartare modifiche, rimuovere un worktree, una query che modifica dati e un rilascio in produzione li confermi sempre tu in una finestra di DamnedIDE. I file restano dentro il repository e il worktree aperti.',
+  'Discarding changes, removing a worktree, a query that changes data and a release to production are always confirmed by you in a Ideal dialog. Files stay inside the open repository and worktree.': 'Scartare modifiche, rimuovere un worktree, una query che modifica dati e un rilascio in produzione li confermi sempre tu in una finestra di Ideal. I file restano dentro il repository e il worktree aperti.',
   'connect an agent': 'collega un agente',
   'AI chat of the IDE': "chat AI dell'IDE",
   'Claude in the AI chat (subscription CLI) gets this server by itself while it is active': 'Claude nella chat AI (CLI in abbonamento) riceve questo server da solo finché è attivo',

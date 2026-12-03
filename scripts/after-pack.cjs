@@ -12,10 +12,10 @@ const { join } = require('path')
  * the pacman package labelled as `deb`, so Arch users got the Debian updater.
  *
  * The release workflow therefore builds pacman in a second, dedicated run with
- * DAMNED_PACKAGE_TYPE=pacman; this hook writes the label after packaging.
+ * IDEAL_PACKAGE_TYPE=pacman; this hook writes the label after packaging.
  */
 module.exports = async function afterPack(context) {
-  const type = process.env.DAMNED_PACKAGE_TYPE
+  const type = process.env.IDEAL_PACKAGE_TYPE
   if (!type) return
   if (context.electronPlatformName !== 'linux') return
   const resources = join(context.appOutDir, 'resources')

@@ -60,7 +60,7 @@ export function TailscaleGuide({ open }: { open: boolean }) {
 
         <div style={TITLE}>{t('3. Check')}</div>
         <div style={TEXT}>
-          {t('Turn the bridge off and on again: the line above shows "Tailscale: <name>". In the Tailscale app on the phone the PC appears among the machines. Keep the VPN on in the phone while using DamnedCloud.')}
+          {t('Turn the bridge off and on again: the line above shows "Tailscale: <name>". In the Tailscale app on the phone the PC appears among the machines. Keep the VPN on in the phone while using eco_.')}
         </div>
       </div>
     </details>

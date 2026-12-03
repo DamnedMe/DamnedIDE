@@ -234,7 +234,7 @@ export class GitService {
   ): Promise<{ ok: boolean; message: string }> {
     const source = this.getGit(sourcePath)
     const target = this.getGit(targetPath)
-    const pushArgs = ['stash', 'push', '-m', 'damned-ide transfer']
+    const pushArgs = ['stash', 'push', '-m', 'ideal transfer']
     pushArgs.push(opts.stagedOnly ? '--staged' : '-u')
     try {
       await source.raw(pushArgs)

@@ -45,7 +45,7 @@ export interface PromotionChainDeps {
   isAlive?: (pid: number) => boolean
 }
 
-const NOTIFY_TITLE = 'DamnedIDE · rilascio'
+const NOTIFY_TITLE = 'Ideal · rilascio'
 
 function readText(file: string): string {
   try {

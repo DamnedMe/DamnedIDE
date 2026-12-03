@@ -1,27 +1,27 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// DamnedCloud remote protocol
+// Ideal ↔ eco_ remote protocol
 //
 // This file is the single source of truth for the wire contract between the
-// desktop IDE (Electron main) and the DamnedCloud mobile app. It is intentionally
+// desktop IDE (Electron main) and the eco_ mobile app. It is intentionally
 // free of any Node/DOM API so it can be imported by the main process, the
 // renderer and the mobile app.
 //
-// The mobile app keeps a copy of this file (see DamnedCloud/src/shared/remote)
+// The mobile app keeps a copy of this file (see ideal-eco/src/shared/remote)
 // and the two must be kept in sync. Bump PROTOCOL_VERSION on any breaking change.
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Latest DamnedCloud APK: the IDE's download QR and the app's update check point here. */
-export const APK_DOWNLOAD_URL = 'https://github.com/DamnedMe/DamnedCloud/releases/latest/download/DamnedCloud.apk'
-/** GitHub API for the latest DamnedCloud release (the app compares its tag with its own version). */
-export const APP_LATEST_RELEASE_API = 'https://api.github.com/repos/DamnedMe/DamnedCloud/releases/latest'
+/** Latest eco_ APK: the IDE's download QR and the app's update check point here. */
+export const APK_DOWNLOAD_URL = 'https://github.com/DamnedMe/ideal-eco/releases/latest/download/ideal-eco.apk'
+/** GitHub API for the latest eco_ release (the app compares its tag with its own version). */
+export const APP_LATEST_RELEASE_API = 'https://api.github.com/repos/DamnedMe/ideal-eco/releases/latest'
 
 export const PROTOCOL_VERSION = 1
 
-export const PRODUCT_NAME = 'DamnedIDE'
-export const REMOTE_PRODUCT_NAME = 'DamnedCloud'
+export const PRODUCT_NAME = 'Ideal'
+export const REMOTE_PRODUCT_NAME = 'eco_'
 
 /** Custom URI scheme used by the mobile app for pairing deep links. */
-export const DEEP_LINK_SCHEME = 'damnedcloud'
+export const DEEP_LINK_SCHEME = 'idealeco'
 
 // ─── Capabilities granted to a paired device ────────────────────────────────
 
@@ -244,8 +244,8 @@ export interface WorktreeBaseDiff {
 
 /**
  * Payload encoded into the QR code. The QR points at the static landing page
- * (https://<user>.github.io/DamnedCloud/pair/#<base64url(json)>); the landing
- * turns it into a `damnedcloud://pair?...` deep link and offers the APK.
+ * (https://<user>.github.io/ideal-eco/pair/#<base64url(json)>); the landing
+ * turns it into a `idealeco://pair?...` deep link and offers the APK.
  */
 export interface PairingPayload {
   v: number
@@ -266,7 +266,7 @@ export interface PairingStart {
   payload: PairingPayload
   /** Landing URL (APK download + deep link) carrying the payload. */
   url: string
-  /** damnedcloud://pair?d=… : the pairing QR the app and the webapp scan (a phone camera opens the app with it). */
+  /** idealeco://pair?d=… : the pairing QR the app and the webapp scan (a phone camera opens the app with it). */
   pairLink: string
   expiresAt: number
   /** The LAN webapp served by the bridge, with the payload in the hash (absent when the IDE ships no web build). */

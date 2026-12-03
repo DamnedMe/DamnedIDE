@@ -1,4 +1,4 @@
-// Self-check for the DamnedCloud remote protocol helpers.
+// Self-check for the eco_ remote protocol helpers.
 // Run: node --experimental-strip-types scripts/remote-protocol.check.ts
 import assert from 'node:assert/strict'
 import {
@@ -26,6 +26,6 @@ assert.ok(!isEnvelope({ v: PROTOCOL_VERSION + 1, id: 'r1', kind: 'req', cmd: 'x'
 assert.ok(!isEnvelope({ kind: 'req' }), 'missing version/id rejected')
 assert.ok(!isEnvelope(null), 'null rejected')
 
-assert.equal(DEEP_LINK_SCHEME, 'damnedcloud')
+assert.equal(DEEP_LINK_SCHEME, 'idealeco')
 
 console.log('ok — remote protocol')

@@ -857,7 +857,10 @@ export function CodeEditor() {
 
         let saved: RunConfig | null = null
         if (cfgDir) {
-          try { saved = JSON.parse(await window.electronAPI.fs.readFile(joinPath(cfgDir, 'damnedide', 'run.json'))) as RunConfig } catch { /* none yet */ }
+          // run.json lives in <config>/ideal; <config>/damnedide is where it was saved before the rename
+          for (const dir of ['ideal', 'damnedide']) {
+            try { saved = JSON.parse(await window.electronAPI.fs.readFile(joinPath(cfgDir, dir, 'run.json'))) as RunConfig; break } catch { /* none here */ }
+          }
         }
 
         // profiles per project: used both to pick the default startup and to fill the selector
@@ -891,8 +894,8 @@ export function CodeEditor() {
   const saveRunConfig = async (cfg: RunConfig) => {
     if (!runConfigDir) return
     try {
-      await window.electronAPI.fs.mkdir(joinPath(runConfigDir, 'damnedide')).catch(() => {})
-      await window.electronAPI.fs.writeFile(joinPath(runConfigDir, 'damnedide', 'run.json'), JSON.stringify(cfg, null, 2))
+      await window.electronAPI.fs.mkdir(joinPath(runConfigDir, 'ideal')).catch(() => {})
+      await window.electronAPI.fs.writeFile(joinPath(runConfigDir, 'ideal', 'run.json'), JSON.stringify(cfg, null, 2))
     } catch { /* not critical */ }
   }
 

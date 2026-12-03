@@ -9,7 +9,7 @@ import { Btn, Card, CardBody, Notice, PathText, Row, SelectInput, ipcMessage, px
 function updateStatusText(st: UpdateState | null): string {
   if (!st) return '…'
   if (!st.packaged) return tr('development build: OTA updates are active only in the installed app')
-  if (st.pendingRestart) return tr('version {v} installed — restart DamnedIDE to use it', { v: st.pendingRestart })
+  if (st.pendingRestart) return tr('version {v} installed — restart Ideal to use it', { v: st.pendingRestart })
   const failed = st.error ? tr('update failed — details below') : tr('check failed')
   // managed (deb/pacman/rpm): the IDE downloads the distro package and installs it
   // with pkexec; when the feed has no package it points at the package manager
@@ -33,8 +33,8 @@ function updateStatusText(st: UpdateState | null): string {
     case 'checking': return tr('checking…')
     case 'available': return tr('new version {v} available — downloading…', { v: st.version ?? '' })
     case 'downloading': return tr('downloading {v}… {p}%', { v: st.version ?? '', p: st.progress ?? 0 })
-    case 'downloaded': return tr('version {v} ready — install it now or when DamnedIDE closes', { v: st.version ?? '' })
-    case 'installing': return tr('installing: DamnedIDE closes and reopens…')
+    case 'downloaded': return tr('version {v} ready — install it now or when Ideal closes', { v: st.version ?? '' })
+    case 'installing': return tr('installing: Ideal closes and reopens…')
     case 'up-to-date': return tr('you are on the latest version ({v})', { v: st.currentVersion })
     case 'error': return failed
   }
@@ -42,9 +42,9 @@ function updateStatusText(st: UpdateState | null): string {
 
 function updateCardDescription(st: UpdateState | null): string {
   if (st?.managed) {
-    return tr('new versions come from the GitHub releases: DamnedIDE downloads the package and installs it with the package manager (pkexec asks for the administrator password), then it needs a restart')
+    return tr('new versions come from the GitHub releases: Ideal downloads the package and installs it with the package manager (pkexec asks for the administrator password), then it needs a restart')
   }
-  return tr('new versions come from the GitHub releases: they download by themselves and install with one click or when DamnedIDE closes')
+  return tr('new versions come from the GitHub releases: they download by themselves and install with one click or when Ideal closes')
 }
 
 /** `update` is owned by the settings panel (the nav shows a dot when a version is ready). */
@@ -69,7 +69,7 @@ export function UpdatesPage({ update, setUpdate }: { update: UpdateState | null;
       const st = await window.electronAPI.updater.check()
       setUpdate(st)
       if (!st.packaged) showToast(tr('OTA updates apply only to the installed version'), 'info')
-      else if (st.ownerElsewhere) showToast(tr('another DamnedIDE window handles the updates'), 'info')
+      else if (st.ownerElsewhere) showToast(tr('another Ideal window handles the updates'), 'info')
       else if (st.status === 'up-to-date') showToast(tr('you are already on the latest version'))
       else if (st.status === 'error') showToast(st.error || tr('update check failed'), 'error')
       else if (st.status === 'available') {
@@ -84,7 +84,7 @@ export function UpdatesPage({ update, setUpdate }: { update: UpdateState | null;
     }
   }
 
-  // one click: download if needed, then install (Windows/macOS: DamnedIDE closes and
+  // one click: download if needed, then install (Windows/macOS: Ideal closes and
   // the installer runs; managed Linux: pkexec, then "riavvia ora")
   const installLatest = async () => {
     setInstallingLatest(true)
@@ -95,7 +95,7 @@ export function UpdatesPage({ update, setUpdate }: { update: UpdateState | null;
         setInstallError(res.error || tr('update install failed'))
         showToast(res.error || tr('update install failed'), 'error')
       } else if (res.upToDate) showToast(tr('you are already on the latest version'))
-      else if (res.restartRequired) showToast(tr('update installed: restart DamnedIDE'))
+      else if (res.restartRequired) showToast(tr('update installed: restart Ideal'))
     } catch (e) {
       const message = ipcMessage(e, tr('update install failed'))
       setInstallError(message)
@@ -132,7 +132,7 @@ export function UpdatesPage({ update, setUpdate }: { update: UpdateState | null;
   const progress = status === 'downloading' ? Math.max(0, Math.min(100, update?.progress ?? 0)) : null
 
   return (
-    <Card title="DamnedIDE" icon={<RefreshCw size={12} />} description={updateCardDescription(update)}>
+    <Card title="Ideal" icon={<RefreshCw size={12} />} description={updateCardDescription(update)}>
       <Row
         icon={
           <span style={{ display: 'flex', color: statusColor }}>
@@ -148,7 +148,7 @@ export function UpdatesPage({ update, setUpdate }: { update: UpdateState | null;
       >
         <Btn onClick={checkUpdates} disabled={checkBusy}
           title={update?.ownerElsewhere
-            ? t('check whether updates are available (takes over if the other DamnedIDE window was closed)')
+            ? t('check whether updates are available (takes over if the other Ideal window was closed)')
             : t('check whether updates are available')}
           data-tip-desc={t('check GitHub releases for a newer version')}>
           {checkingUpdates ? <Loader2 size={11} style={spin} /> : <RefreshCw size={11} />}
@@ -158,7 +158,7 @@ export function UpdatesPage({ update, setUpdate }: { update: UpdateState | null;
           <Btn variant="primary" onClick={installLatest} disabled={installBusy}
             title={update?.managed
               ? t('install version {v} with the package manager (pkexec asks for the administrator password)', { v: update.version ?? '' })
-              : t('install version {v}: DamnedIDE closes, updates and reopens', { v: update?.version ?? '' })}
+              : t('install version {v}: Ideal closes, updates and reopens', { v: update?.version ?? '' })}
             data-tip-desc={t('downloads the update when needed, then installs it')}>
             {installBusy ? <Loader2 size={11} style={spin} /> : <Download size={11} />}
             {t('install version {v}', { v: update?.version ?? '' })}
@@ -166,7 +166,7 @@ export function UpdatesPage({ update, setUpdate }: { update: UpdateState | null;
         )}
         {update?.pendingRestart && (
           <Btn variant="primary" onClick={restart}
-            title={t('restart DamnedIDE on version {v}', { v: update.pendingRestart })} data-tip-desc={t('relaunch the IDE on the installed version')}>
+            title={t('restart Ideal on version {v}', { v: update.pendingRestart })} data-tip-desc={t('relaunch the IDE on the installed version')}>
             <RotateCw size={11} />
             {t('restart now')}
           </Btn>
@@ -181,13 +181,13 @@ export function UpdatesPage({ update, setUpdate }: { update: UpdateState | null;
       )}
       {update?.ownerElsewhere && (
         <div style={{ padding: '8px 12px', fontSize: px(9.5), color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', lineHeight: 1.5 }}>
-          {t('another DamnedIDE window handles the updates')}
+          {t('another Ideal window handles the updates')}
         </div>
       )}
       {update?.pendingRestart && (
         <CardBody>
           <Notice tone="info">
-            {t('close the other DamnedIDE windows too: they still use the previous version')}
+            {t('close the other Ideal windows too: they still use the previous version')}
           </Notice>
         </CardBody>
       )}

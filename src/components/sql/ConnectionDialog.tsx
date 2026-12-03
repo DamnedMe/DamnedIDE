@@ -138,7 +138,7 @@ export function ConnectionDialog({ initial, recent, onClose, onTest, onListDatab
               {initial?.id ? t('edit connection') : t('connect to server')}
             </div>
             <div style={{ fontSize: 'calc(10px * var(--ui-text-scale, 1))', color: 'var(--text-muted)', marginTop: '2px' }}>
-              {t('database engine · damnedide')}
+              {t('database engine · ideal')}
             </div>
           </div>
           <button onClick={onClose} aria-label={t('close')} title={t('close')} data-tip-desc={t('close this panel or dialog')}

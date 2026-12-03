@@ -104,7 +104,7 @@ export function StatusBar({ repoPath, currentBranch, modifiedCount = 0, theme, o
           </button>
         )}
         <span title={repoPath || undefined} style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', direction: 'rtl', textAlign: 'left' }}>
-          {repoPath || 'DamnedIDE'}
+          {repoPath || 'Ideal'}
         </span>
       </div>
     </div>

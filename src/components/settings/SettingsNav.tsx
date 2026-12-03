@@ -112,8 +112,8 @@ export const SETTINGS_PAGE_META: SettingsPageMeta[] = [
   },
   {
     id: 'remote', group: 'devices', label: 'Remote access', icon: Smartphone,
-    description: 'DamnedCloud: pair a phone and control the IDE remotely',
-    keywords: 'remoto remote dispositivi devices telefono phone mobile damnedcloud qr tailscale associa pairing'
+    description: 'eco_: pair a phone and control the IDE remotely',
+    keywords: 'remoto remote dispositivi devices telefono phone mobile eco ideal-eco damnedcloud qr tailscale associa pairing'
   }
 ]
 

@@ -131,7 +131,7 @@ export const IT: Record<string, string> = {
   'connection properties': 'proprietà della connessione',
   'connection string': 'stringa di connessione',
   'connect to server': 'connetti al server',
-  'database engine · damnedide': 'motore di database · damnedide',
+  'database engine · ideal': 'motore di database · ideal',
   'close this panel or dialog': 'chiudi questo pannello o la finestra',
   'server name': 'nome del server',
   'localhost · (localdb)\\MSSQLLocalDB · server\\instance': 'localhost · (localdb)\\MSSQLLocalDB · server\\istanza',
@@ -372,7 +372,7 @@ export const IT: Record<string, string> = {
   // ─── Azure SQL firewall (error 40615) ───
   'Azure SQL firewall': 'Firewall Azure SQL',
   'Authorize this IP on the Azure SQL firewall': "Autorizza questo IP sul firewall di Azure SQL",
-  'The firewall of {server} does not let in the IP {ip} this computer has on this network. DamnedIDE can add a rule for it with your Azure account (the Azure CLI or PowerShell login if there is one, otherwise a sign-in in the browser). The account needs the SQL Server Contributor or Contributor role on the server; the rule keeps one name per computer, so a new IP replaces the previous one.': "Il firewall di {server} non fa entrare l'IP {ip} che questo computer ha su questa rete. DamnedIDE può aggiungere una regola con il tuo account Azure (il login di Azure CLI o PowerShell se c'è, altrimenti un accesso nel browser). L'account deve avere il ruolo SQL Server Contributor o Contributor sul server; la regola ha un solo nome per computer, quindi un nuovo IP sostituisce il precedente.",
+  'The firewall of {server} does not let in the IP {ip} this computer has on this network. Ideal can add a rule for it with your Azure account (the Azure CLI or PowerShell login if there is one, otherwise a sign-in in the browser). The account needs the SQL Server Contributor or Contributor role on the server; the rule keeps one name per computer, so a new IP replaces the previous one.': "Il firewall di {server} non fa entrare l'IP {ip} che questo computer ha su questa rete. Ideal può aggiungere una regola con il tuo account Azure (il login di Azure CLI o PowerShell se c'è, altrimenti un accesso nel browser). L'account deve avere il ruolo SQL Server Contributor o Contributor sul server; la regola ha un solo nome per computer, quindi un nuovo IP sostituisce il precedente.",
   'Signing in to Azure and saving the rule… if a browser page opens, sign in there.': "Accesso ad Azure e salvataggio della regola… se si apre una pagina nel browser, accedi lì.",
   'Rule {rule} saved. Waiting for Azure to apply it (attempt {n})…': 'Regola {rule} salvata. In attesa che Azure la applichi (tentativo {n})…',
   'Rule {rule} saved for {ip}.': 'Regola {rule} salvata per {ip}.',

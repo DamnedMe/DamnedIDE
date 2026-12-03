@@ -1,4 +1,4 @@
-// The desktop Release panel (src/components/ado/PromotionPanel.tsx) for the DamnedCloud bridge:
+// The desktop Release panel (src/components/ado/PromotionPanel.tsx) for the eco_ bridge:
 // the same reads, the same pull requests and the same chains, run in main. The folder's Azure
 // DevOps repository resolves as in useAdoFolder (saved mapping, else the only same-name
 // repository); the release choices are the ones the desktop saves per project. Every call gets

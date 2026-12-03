@@ -27,7 +27,7 @@ export interface WsServerOptions {
   host: string
   port: number
   tls?: { cert: string; key: string; ca?: string }
-  /** DamnedCloud web build: the same port serves the LAN webapp, which talks back over this socket. */
+  /** eco_ web build: the same port serves the LAN webapp, which talks back over this socket. */
   webDir?: string
 }
 

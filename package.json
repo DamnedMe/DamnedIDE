@@ -1,5 +1,5 @@
 {
-  "name": "damned-ide",
+  "name": "ideal",
   "version": "0.1.11",
   "description": "IDE leggero per backend .NET con gestione worktree Git, Azure DevOps e SQL Server",
   "main": "./out/main/index.js",
@@ -40,6 +40,7 @@
     "test:splitter": "node --experimental-strip-types scripts/splitter-math.check.ts",
     "test:fs-watch": "node --experimental-strip-types scripts/fs-watch.check.ts",
     "test:open-target": "node --experimental-strip-types scripts/open-target.check.ts",
+    "test:legacy-user-data": "node --experimental-strip-types scripts/legacy-user-data.check.ts",
     "test:terminal": "node --experimental-strip-types scripts/terminal.check.ts",
     "test:remote-protocol": "node --experimental-strip-types scripts/remote-protocol.check.ts",
     "test:web-static": "node --experimental-strip-types scripts/web-static.check.ts",

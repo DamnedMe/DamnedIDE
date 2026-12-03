@@ -1,4 +1,4 @@
-// DamnedIDE as an MCP server: agents (the AI chat's Claude, Claude Code in a terminal, any MCP
+// Ideal as an MCP server: agents (the AI chat's Claude, Claude Code in a terminal, any MCP
 // client) use the IDE's features through the tools of ide-tools.ts. Streamable HTTP on
 // 127.0.0.1 only, JSON answers (no SSE stream: no tool needs to push), a bearer token saved in
 // userData. Every call runs the curated remote command surface as the "MCP agent" with the scopes
@@ -16,8 +16,8 @@ import { ALL_SCOPES } from '../../../src/shared/remote/protocol'
 import type { ConfirmationChallenge, DeviceInfo, RemoteScope, WorkspaceSnapshot } from '../../../src/shared/remote/protocol'
 
 export const MCP_DEFAULT_PORT = 8766
-/** Name of the server in the agents' configuration: its tools are `mcp__damnedide__<tool>`. */
-export const MCP_SERVER_NAME = 'damnedide'
+/** Name of the server in the agents' configuration: its tools are `mcp__ideal__<tool>`. */
+export const MCP_SERVER_NAME = 'ideal'
 const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05']
 const MAX_BODY = 8 * 1024 * 1024
 const MAX_TEXT = 200_000
@@ -162,7 +162,7 @@ export class McpServerService {
     } catch (e) {
       const code = (e as NodeJS.ErrnoException).code
       this.error = code === 'EADDRINUSE'
-        ? `porta ${s.port} già in uso (un'altra finestra di DamnedIDE o un altro programma)`
+        ? `porta ${s.port} già in uso (un'altra finestra di Ideal o un altro programma)`
         : (e as Error).message
     }
     this.deps.changed?.()
@@ -259,10 +259,10 @@ export class McpServerService {
         return ok({
           protocolVersion: PROTOCOLS.includes(asked) ? asked : PROTOCOLS[0],
           capabilities: { tools: { listChanged: false }, prompts: { listChanged: false } },
-          serverInfo: { name: 'DamnedIDE', version: this.deps.appVersion },
-          instructions: 'Tools of the DamnedIDE desktop the user is working in: workspace, worktrees, git, files, ' +
+          serverInfo: { name: 'Ideal', version: this.deps.appVersion },
+          instructions: 'Tools of the Ideal desktop the user is working in: workspace, worktrees, git, files, ' +
             'SQL connections and Azure DevOps release. Call ide_workspace first. Destructive actions are confirmed ' +
-            'by the user in DamnedIDE; a tool missing from the list needs a permission in Settings › AI › MCP server. ' +
+            'by the user in Ideal; a tool missing from the list needs a permission in Settings › AI › MCP server. ' +
             ALLINEA_PROD_INSTRUCTIONS
         })
       }
@@ -300,7 +300,7 @@ export class McpServerService {
     if (!tool) return this.result(name, false, `unknown tool: ${name}`)
     const scope = remoteScopeFor(tool.cmd)
     if (!settings.scopes.includes(scope)) {
-      return this.result(name, false, `not allowed: enable "${scope}" in DamnedIDE › Settings › AI › MCP server`)
+      return this.result(name, false, `not allowed: enable "${scope}" in Ideal › Settings › AI › MCP server`)
     }
     const device: DeviceInfo = { id: 'mcp-agent', name: 'Agente MCP', platform: 'mcp', scopes: settings.scopes, createdAt: 0, lastSeen: null }
     const args = commandArgs(tool, rawArgs, activeRoot(this.deps.workspace()))
@@ -311,7 +311,7 @@ export class McpServerService {
       } catch (e) {
         const err = e as { code?: string; challenge?: ConfirmationChallenge }
         if (err.code !== 'confirmation_required' || !err.challenge) throw e
-        if (!(await this.deps.confirm(err.challenge))) return this.result(name, false, 'the user declined this action in DamnedIDE')
+        if (!(await this.deps.confirm(err.challenge))) return this.result(name, false, 'the user declined this action in Ideal')
         out = await this.deps.execute(tool.cmd, { ...args, confirm: err.challenge.id }, device)
       }
       return this.result(name, true, typeof out === 'string' ? out : JSON.stringify(out ?? { ok: true }, null, 2))

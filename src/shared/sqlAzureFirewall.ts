@@ -69,13 +69,13 @@ export function azureSqlServerRef(server: string | null | undefined): AzureSqlSe
 }
 
 /**
- * The firewall rule DamnedIDE writes for this computer. One stable name per computer, so authorizing
+ * The firewall rule Ideal writes for this computer. One stable name per computer, so authorizing
  * a new IP replaces the rule of the previous one instead of piling up a rule per network. Azure
  * forbids < > * % & : \ / ? in the name and a trailing dot, and allows at most 128 characters.
  */
 export function firewallRuleName(computerName: string): string {
   const safe = computerName.trim().replace(/[^A-Za-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'computer'
-  return `DamnedIDE_${safe}`.slice(0, 128)
+  return `Ideal_${safe}`.slice(0, 128)
 }
 
 export interface ArmSqlServer {

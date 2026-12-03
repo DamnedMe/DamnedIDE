@@ -174,7 +174,7 @@ export const IT: Record<string, string> = {
   'start chain ({n})': 'avvia catena ({n})',
   'start chain': 'avvia catena',
   'running chains': 'catene in corso',
-  'followed by DamnedIDE every 30 s, even after a restart': 'seguite da DamnedIDE ogni 30 s, anche dopo un riavvio',
+  'followed by Ideal every 30 s, even after a restart': 'seguite da Ideal ogni 30 s, anche dopo un riavvio',
   'confirm release chain develop → qa → prod': 'conferma catena di rilascio develop → qa → prod',
   'release develop → qa → prod': 'rilascio develop → qa → prod',
   'This confirmation covers production too: each qa → prod PR is created by itself as soon as the develop → qa PR of the same repository is completed.': 'Questa conferma vale anche per la produzione: ogni PR qa → prod viene creata da sola appena la PR develop → qa della stessa repository è completata.',

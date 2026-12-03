@@ -110,17 +110,17 @@ jobs:
         # no dotnet => the script exits 0 and the sidecar is simply not shipped
         run: node scripts/build-roslyn-bridge.mjs
 
-      # the LAN webapp the remote bridge serves: DamnedCloud's main, built into resources/cloud-web
-      - name: Checkout DamnedCloud
+      # the LAN webapp the remote bridge serves: eco_'s main, built into resources/cloud-web
+      - name: Checkout eco_
         uses: actions/checkout@v4
         with:
-          repository: DamnedMe/DamnedCloud
+          repository: DamnedMe/ideal-eco
           ref: main
-          path: .damnedcloud
+          path: .eco
 
-      - name: Build DamnedCloud webapp
+      - name: Build eco_ webapp
         env:
-          DAMNEDCLOUD_DIR: .damnedcloud
+          ECO_DIR: .eco
         run: node scripts/build-cloud-web.mjs
 
       - name: Build and publish Linux packages
@@ -135,7 +135,7 @@ jobs:
           fi
           # pacman is built separately so resources/package-type stays "pacman"
           # (electron-updater must pick PacmanUpdater, not DebUpdater)
-          DAMNED_PACKAGE_TYPE=pacman npx electron-builder --config electron-builder.yml --linux pacman --publish always
+          IDEAL_PACKAGE_TYPE=pacman npx electron-builder --config electron-builder.yml --linux pacman --publish always
           # electron-builder 24 does not put the .pacman file in latest-linux.yml:
           # add it and republish the feed, so the IDE can download + install it
           node scripts/patch-linux-update-feed.mjs --dir dist --tag "${{ needs.prepare-release.outputs.tag }}"
@@ -162,17 +162,17 @@ jobs:
         # no dotnet => the script exits 0 and the sidecar is simply not shipped
         run: node scripts/build-roslyn-bridge.mjs
 
-      # the LAN webapp the remote bridge serves: DamnedCloud's main, built into resources/cloud-web
-      - name: Checkout DamnedCloud
+      # the LAN webapp the remote bridge serves: eco_'s main, built into resources/cloud-web
+      - name: Checkout eco_
         uses: actions/checkout@v4
         with:
-          repository: DamnedMe/DamnedCloud
+          repository: DamnedMe/ideal-eco
           ref: main
-          path: .damnedcloud
+          path: .eco
 
-      - name: Build DamnedCloud webapp
+      - name: Build eco_ webapp
         env:
-          DAMNEDCLOUD_DIR: .damnedcloud
+          ECO_DIR: .eco
         run: node scripts/build-cloud-web.mjs
 
       - name: Build and publish macOS packages
@@ -206,17 +206,17 @@ jobs:
         # no dotnet => the script exits 0 and the sidecar is simply not shipped
         run: node scripts/build-roslyn-bridge.mjs
 
-      # the LAN webapp the remote bridge serves: DamnedCloud's main, built into resources/cloud-web
-      - name: Checkout DamnedCloud
+      # the LAN webapp the remote bridge serves: eco_'s main, built into resources/cloud-web
+      - name: Checkout eco_
         uses: actions/checkout@v4
         with:
-          repository: DamnedMe/DamnedCloud
+          repository: DamnedMe/ideal-eco
           ref: main
-          path: .damnedcloud
+          path: .eco
 
-      - name: Build DamnedCloud webapp
+      - name: Build eco_ webapp
         env:
-          DAMNEDCLOUD_DIR: .damnedcloud
+          ECO_DIR: .eco
         run: node scripts/build-cloud-web.mjs
 
       - name: Build and publish Windows package

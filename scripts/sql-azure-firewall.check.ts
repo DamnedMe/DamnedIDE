@@ -32,9 +32,9 @@ assert.equal(azureSqlServerRef('sqlprod01\\SQLEXPRESS'), null)
 assert.equal(azureSqlServerRef('my.managed-instance.abc123.database.windows.net'), null) // managed instance: no server firewall
 assert.equal(azureSqlServerRef(''), null)
 
-assert.equal(firewallRuleName('DESKTOP-AB12'), 'DamnedIDE_DESKTOP-AB12')
-assert.equal(firewallRuleName("Damian's MacBook Pro.local"), 'DamnedIDE_Damian_s_MacBook_Pro_local')
-assert.equal(firewallRuleName('  '), 'DamnedIDE_computer')
+assert.equal(firewallRuleName('DESKTOP-AB12'), 'Ideal_DESKTOP-AB12')
+assert.equal(firewallRuleName("Damian's MacBook Pro.local"), 'Ideal_Damian_s_MacBook_Pro_local')
+assert.equal(firewallRuleName('  '), 'Ideal_computer')
 assert.ok(firewallRuleName('x'.repeat(300)).length <= 128)
 assert.doesNotMatch(firewallRuleName('a<b>c*d%e&f:g\\h/i?j.'), /[<>*%&:\\/?]|\.$/)
 
@@ -43,8 +43,8 @@ assert.deepEqual(parseSqlServerResourceId(id), { subscriptionId: '0000-1111', re
 assert.equal(parseSqlServerResourceId('/subscriptions/x/resourceGroups/y/providers/Microsoft.Web/sites/z'), null)
 assert.equal(findSqlServer([{ id: id.replace('prod-azure-sql-dbserver', 'other'), name: 'other' }, { id, name: 'Prod-Azure-Sql-DbServer' }], 'prod-azure-sql-dbserver')?.id, id)
 assert.equal(findSqlServer([{ id, name: 'prod-azure-sql-dbserver' }], 'missing'), null)
-assert.equal(firewallRuleUrl('management.azure.com', id, 'DamnedIDE_PC'),
-  `https://management.azure.com${id}/firewallRules/DamnedIDE_PC?api-version=2021-11-01`)
+assert.equal(firewallRuleUrl('management.azure.com', id, 'Ideal_PC'),
+  `https://management.azure.com${id}/firewallRules/Ideal_PC?api-version=2021-11-01`)
 assert.equal(serverNetworkingPortalUrl('portal.azure.com', id), `https://portal.azure.com/#resource${id}/networking`)
 assert.equal(setFirewallRuleStatement("it's", '1.2.3.4'),
   "EXECUTE sp_set_firewall_rule @name = N'it''s', @start_ip_address = '1.2.3.4', @end_ip_address = '1.2.3.4';")

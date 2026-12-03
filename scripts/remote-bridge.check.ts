@@ -1,4 +1,4 @@
-// Self-check for the DamnedCloud bridge end to end: the real RemoteWsServer + RemoteCommands with
+// Self-check for the eco_ bridge end to end: the real RemoteWsServer + RemoteCommands with
 // the real git services on a temp repository, driven over a ws client the way the phone does.
 // Only SQL is a fake that records the batch and the queryId it receives, and the cancels.
 // Run: node --experimental-strip-types scripts/remote-bridge.check.ts

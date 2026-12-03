@@ -52,7 +52,7 @@ function Step({ n, title, qr, qrLabel, children }: { n: number; title: string; q
 /**
  * Pairing in Accesso remoto: the Android app and the browser webapp, each with its own two steps.
  * Three QR codes: the APK download and the webapp address are fixed; the pairing one (the same for
- * both, `damnedcloud://pair?d=…`) is generated on demand and expires.
+ * both, `idealeco://pair?d=…`) is generated on demand and expires.
  */
 export function PairingCard({ status, pairing, secondsLeft, busy, onGenerate }: {
   status: RemoteStatus | null
@@ -126,7 +126,7 @@ export function PairingCard({ status, pairing, secondsLeft, busy, onGenerate }: 
     </button>
   )
 
-  const firstTitle = mode === 'app' ? t('Install DamnedCloud') : t('Open the webapp')
+  const firstTitle = mode === 'app' ? t('Install eco_') : t('Open the webapp')
   const ready = mode === 'app' || (listening && !!status?.webUrl)
 
   return (
@@ -142,7 +142,7 @@ export function PairingCard({ status, pairing, secondsLeft, busy, onGenerate }: 
       </div>
 
       {!ready ? (
-        <div style={TEXT}>{listening ? t('This installation of DamnedIDE does not include the webapp.') : t('Turn on the bridge first.')}</div>
+        <div style={TEXT}>{listening ? t('This installation of Ideal does not include the webapp.') : t('Turn on the bridge first.')}</div>
       ) : (
         <>
           <div style={{ display: 'flex', gap: '4px' }}>
@@ -175,7 +175,7 @@ export function PairingCard({ status, pairing, secondsLeft, busy, onGenerate }: 
             </Step>
           )}
           {step === 2 && (mode === 'app'
-            ? pairStep(2, t('In DamnedCloud tap «Scan QR» and frame this code. With the camera app it opens DamnedCloud and pairs directly.'), pairing?.pairLink, t('copy code'))
+            ? pairStep(2, t('In eco_ tap «Scan QR» and frame this code. With the camera app it opens eco_ and pairs directly.'), pairing?.pairLink, t('copy code'))
             : pairStep(2, t('Frame this code with the phone camera app: it opens the webapp already paired in the browser. From the home-screen app: «Scan QR» and take a photo of it. From a computer: copy the link and open it in the browser.'), pairing?.webUrl, t('copy webapp link with pairing')))}
 
           <div style={{ display: 'flex', justifyContent: 'flex-end' }}>

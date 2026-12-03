@@ -157,7 +157,7 @@ export function buildConnectionString(c: SqlConnectionConfig): string {
   if (c.requestTimeout !== undefined) parts.push(`Request Timeout=${c.requestTimeout}`)
   if (c.protocol === 'named-pipes') parts.push('Network Library=dbnmpntw')
   else if (c.protocol === 'tcp') parts.push('Network Library=dbmssocn')
-  parts.push('Application Name=DamnedIDE')
+  parts.push('Application Name=Ideal')
   return parts.join(';')
 }
 

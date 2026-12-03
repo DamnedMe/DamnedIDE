@@ -28,10 +28,14 @@ import { findGitTree, launchGitTree, GITTREE_DOWNLOAD_URL } from './services/git
 import { buildXlsx, type XlsxSheet } from './services/export/xlsx.service'
 import { RemoteService } from './services/remote/remote.service'
 import { loadSharedStorage, setSharedItem } from './services/storage/shared-storage'
+import { migrateLegacyUserData } from './services/storage/legacy-user-data'
 import type { RemoteSqlConnection, RemoteScope, WorkspaceSnapshot } from '../src/shared/remote/protocol'
 import { ADO_MISSING_PAT, type AdoConnectionInput, type AdoLegacyConnection, type AdoRepoList, type AdoRepoRef } from '../src/shared/adoSettings'
 import { promotionConfigKey, type PromotionConfig } from '../src/shared/adoPromotion'
 import { chainConnection, type ChainStartInput } from '../src/shared/adoChain'
+
+// Ideal was DamnedIDE: take over the old settings folder before anything reads userData
+migrateLegacyUserData(app.getPath('appData'), app.getPath('userData'))
 
 let mainWindow: BrowserWindow | null = null
 let roslynService: RoslynService | null = null
@@ -79,7 +83,7 @@ function appIcon(): Electron.NativeImage {
   return image.isEmpty() ? nativeImage.createFromPath(join(app.getAppPath(), 'resources', 'icon.png')) : image
 }
 
-// ─── Open with Ideal (folder / .md from Explorer, `damned-ide <path>`) ────
+// ─── Open with Ideal (folder / .md from Explorer, `ideal <path>`) ────
 let pendingOpenTarget: OpenTarget | null = null
 
 function argvOpenTarget(argv: string[]): OpenTarget | null {
@@ -107,7 +111,7 @@ function sendToRenderer(channel: string, payload: unknown): void {
 
 // Multiple instances are allowed on purpose (one per repository/project): no
 // single-instance lock. A launch with a path ("Open with Ideal", the
-// installer's folder context menu, `damned-ide <path>`) opens that path in the
+// installer's folder context menu, `ideal <path>`) opens that path in the
 // new instance through the argv handling below.
 //
 // macOS: Finder "Open with" delivers the file through this event, not argv, and
@@ -147,7 +151,7 @@ interface AdoSettingsIpc {
   store: AdoSettingsStore
   /** repositories of a connection, cached per org/project */
   repositoriesOf: (c: { id: string; organization: string; project: string }) => Promise<AdoRepoList>
-  /** the settings changed: the renderer and the DamnedCloud phones read them again */
+  /** the settings changed: the renderer and the eco_ phones read them again */
   changed: () => void
 }
 
@@ -340,7 +344,7 @@ app.whenReady().then(() => {
     worktree: worktreeService,
     diff: diffService,
     sql: sqlService,
-    // DamnedCloud web build (scripts/build-cloud-web.mjs), next to app.asar once packaged
+    // eco_ web build (scripts/build-cloud-web.mjs), next to app.asar once packaged
     webDir: app.isPackaged ? join(process.resourcesPath, 'cloud-web') : join(app.getAppPath(), 'resources', 'cloud-web'),
     // the Release panel for the phone, on its own AdoService per call
     release: new ReleaseService({
@@ -977,7 +981,7 @@ function registerMcpServerIpc(remote: RemoteService, claude: ClaudeService): Mcp
   return server
 }
 
-// ─── DamnedCloud remote bridge ───────────────────────────────────────────────
+// ─── eco_ remote bridge ───────────────────────────────────────────────
 function registerRemoteIpc(remote: RemoteService): void {
   ipcMain.handle('remote:status', () => remote.status())
   ipcMain.handle('remote:start', (_e, options: { port?: number; host?: string; lan?: boolean; tls?: { certPath: string; keyPath: string } }) => remote.start(options))

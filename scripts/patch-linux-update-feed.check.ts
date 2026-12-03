@@ -7,14 +7,14 @@ import { withPacmanEntry } from './patch-linux-update-feed.mjs'
 const feed = [
   'version: 0.0.18',
   'files:',
-  '  - url: DamnedIDE-0.0.18.AppImage',
+  '  - url: Ideal-0.0.18.AppImage',
   '    sha512: AAA=',
   '    size: 100',
   '    blockMapSize: 10',
   '  - url: damned-ide_0.0.18_amd64.deb',
   '    sha512: BBB=',
   '    size: 200',
-  "path: DamnedIDE-0.0.18.AppImage",
+  "path: Ideal-0.0.18.AppImage",
   "sha512: AAA=",
   "releaseDate: '2026-10-01T00:00:00.000Z'"
 ].join('\n')
@@ -30,7 +30,7 @@ assert.equal(lines[pacmanAt + 2], '    size: 300')
 assert.ok(lines.indexOf('  - url: damned-ide_0.0.18_amd64.deb') < pacmanAt)
 assert.ok(pacmanAt < lines.findIndex(line => line.startsWith('path:')))
 // the other entries and the top-level keys are untouched
-assert.equal(lines.filter(line => line.includes('DamnedIDE-0.0.18.AppImage')).length, 2)
+assert.equal(lines.filter(line => line.includes('Ideal-0.0.18.AppImage')).length, 2)
 assert.equal(lines.filter(line => line.includes('sha512: AAA=')).length, 2)
 assert.ok(patched.includes("releaseDate: '2026-10-01T00:00:00.000Z'"))
 

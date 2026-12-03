@@ -14,7 +14,7 @@ import type { UpdateLog } from './update-log'
 
 export type NativePackageType = 'pacman' | 'deb' | 'rpm'
 
-/** Name of the installed distro package (= package.json `name`). */
+/** Name of the installed distro package (= electron-builder `extraMetadata.name`, unchanged by the rename to Ideal). */
 export const NATIVE_PACKAGE_NAME = 'damned-ide'
 
 const PACMAN = '/usr/bin/pacman'

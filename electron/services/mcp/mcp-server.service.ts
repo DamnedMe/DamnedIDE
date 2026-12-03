@@ -16,8 +16,8 @@ import { ALL_SCOPES } from '../../../src/shared/remote/protocol'
 import type { ConfirmationChallenge, DeviceInfo, RemoteScope, WorkspaceSnapshot } from '../../../src/shared/remote/protocol'
 
 export const MCP_DEFAULT_PORT = 8766
-/** Name of the server in the agents' configuration: its tools are `mcp__damnedide__<tool>`. */
-export const MCP_SERVER_NAME = 'damnedide'
+/** Name of the server in the agents' configuration: its tools are `mcp__ideal__<tool>`. */
+export const MCP_SERVER_NAME = 'ideal'
 const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05']
 const MAX_BODY = 8 * 1024 * 1024
 const MAX_TEXT = 200_000

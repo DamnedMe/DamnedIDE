@@ -24,7 +24,7 @@ export async function applyCSharpDiagnostics(
   const model = editor?.getModel?.()
   if (!model || !monaco) return { errors: 0, warnings: 0 }
   if (!filePath?.toLowerCase().endsWith('.cs')) {
-    monaco.editor.setModelMarkers(model, 'damnedide', [])
+    monaco.editor.setModelMarkers(model, 'ideal', [])
     return { errors: 0, warnings: 0 }
   }
   try {
@@ -46,17 +46,17 @@ export async function applyCSharpDiagnostics(
         endColumn: d.endColumn || d.column + 1
       })
     }
-    monaco.editor.setModelMarkers(model, 'damnedide', markers)
+    monaco.editor.setModelMarkers(model, 'ideal', markers)
     return { errors, warnings }
   } catch {
-    monaco.editor.setModelMarkers(model, 'damnedide', [])
+    monaco.editor.setModelMarkers(model, 'ideal', [])
     return { errors: 0, warnings: 0 }
   }
 }
 
 export function clearCSharpDiagnostics(editor: any, monaco: any): void {
   const model = editor?.getModel?.()
-  if (model && monaco) monaco.editor.setModelMarkers(model, 'damnedide', [])
+  if (model && monaco) monaco.editor.setModelMarkers(model, 'ideal', [])
 }
 
 const timers = new WeakMap<object, ReturnType<typeof setTimeout>>()

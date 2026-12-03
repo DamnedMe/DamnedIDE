@@ -17,4 +17,4 @@ graphify-out/
 
 # DamnedCloud web build (scripts/build-cloud-web.mjs)
 resources/cloud-web/
-.damnedcloud/
+.eco/

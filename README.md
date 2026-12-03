@@ -117,7 +117,7 @@
 | 🛠️ **Build & Run** | rileva `dotnet` / `node`, avvia, ferma e riavvia con output in pannello |
 | 🔌 **Git bar** | branch, stage/unstage, diff, blame, history, pull/push/fetch dall'editor |
 | 🤖 **Server MCP** | *Impostazioni › AI › Server MCP*: gli agenti AI usano l'IDE (workspace, worktree, git, file, connessioni SQL aperte, rilascio Azure DevOps) tramite un server MCP HTTP su `127.0.0.1` con token. Permessi scelti nelle impostazioni (di default sola lettura); discard, rimozione worktree, query che modificano dati e rilasci in produzione si confermano in una finestra dell'IDE. Claude nella chat AI lo riceve da solo; Claude Code o altri client si collegano con il comando `claude mcp add` mostrato nella pagina |
-| 📱 **eco_** (app companion, ex DamnedCloud) | *Impostazioni › Accesso remoto*: controllo remoto dal telefono (APK Android) o da un qualsiasi browser: il bridge serve anche la webapp su `http://<pc>:8765/` (spunta **LAN** per raggiungerla dalla rete locale con Tailscale attivo). Due schede separate, **App Android** e **Browser (webapp)**, con tre QR mostrati uno alla volta (passo 1 → 2): download APK, indirizzo della webapp e associazione (da «Scansiona QR» nell'app o nella webapp, o dall'app Fotocamera: nella scheda Browser il QR è il link della webapp già associata). La webapp è la build web di eco_, inclusa nel pacchetto da `scripts/build-cloud-web.mjs` (sorgenti in `DAMNEDCLOUD_DIR` o `../DamnedCloud`) |
+| 📱 **eco_** (app companion, [ideal-eco](https://github.com/DamnedMe/ideal-eco)) | *Impostazioni › Accesso remoto*: controllo remoto dal telefono (APK Android) o da un qualsiasi browser: il bridge serve anche la webapp su `http://<pc>:8765/` (spunta **LAN** per raggiungerla dalla rete locale con Tailscale attivo). Due schede separate, **App Android** e **Browser (webapp)**, con tre QR mostrati uno alla volta (passo 1 → 2): download APK, indirizzo della webapp e associazione (da «Scansiona QR» nell'app o nella webapp, o dall'app Fotocamera: nella scheda Browser il QR è il link della webapp già associata). La webapp è la build web di eco_, inclusa nel pacchetto da `scripts/build-cloud-web.mjs` (sorgenti in `DAMNEDCLOUD_DIR` o `../DamnedCloud`) |
 
 </details>
 
@@ -192,7 +192,7 @@ Su Linux `electron-updater` sceglie l'updater in base a `resources/package-type`
 - **AppImage** — si aggiorna da solo (richiede FUSE 2: su Arch installa `fuse2`, oppure avvia con `--appimage-extract-and-run`);
 - **.deb / .pacman / .rpm** — l'IDE **scarica il pacchetto della distribuzione** (il feed `latest-linux.yml` lo include), ne copia una versione leggibile in una cartella nuova sotto `/tmp` (root e la sandbox di pacman non sempre leggono `~/.cache`) e la installa con `pkexec /usr/bin/pacman -U --noconfirm --overwrite '*'` (più `--disable-sandbox` solo se `pacman -Uh` lo elenca) / `pkexec dpkg -i` / `pkexec rpm -Uvh`: polkit mostra la richiesta di password, l'installazione è asincrona e l'app non si blocca (electron-updater non viene mai usato per installare). Dopo l'uscita 0 l'IDE **verifica la versione installata** (`pacman -Q damned-ide`, `dpkg-query -W -f='${Version}' damned-ide`, `rpm -q --qf '%{VERSION}' damned-ide`): se non è quella attesa lo segnala ("il gestore pacchetti non ha installato la X …") invece di dichiararla installata. A installazione riuscita compare **riavvia ora**; le altre finestre di Ideal vanno chiuse anche loro, perché usano ancora la versione precedente. Se il feed non contiene il pacchetto, le impostazioni ripiegano sull'aggiornamento manuale (`sudo pacman -U damned-ide-<versione>.pacman`).
 
-**Aggiornamento alla 0.0.23 (una tantum).** Lo esegue ancora l'updater della versione installata (0.0.22 o precedente), che non ha questi controlli: lock tra le finestre, copia in `/tmp`, verifica della versione e log arrivano con la 0.0.23 e valgono dagli aggiornamenti successivi. Windows: chiudi le altre finestre di Ideal prima di installare. Linux pacman: installa la 0.0.23 a mano scaricando prima il file, `curl -fLO https://github.com/DamnedMe/DamnedIDE/releases/download/v0.0.23/damned-ide-0.0.23.pacman`, poi `sudo pacman -U --overwrite '*' ./damned-ide-0.0.23.pacman`, e controlla con `pacman -Q damned-ide`. Non passare l'URL direttamente a `pacman -U`: per un URL vale `RemoteFileSigLevel` (firma obbligatoria) e il pacchetto non è firmato, quindi pacman fallisce cercando `….pacman.sig` (404); per un file locale vale `LocalFileSigLevel = Optional`, il default di Arch e CachyOS, ed è anche il modo in cui installa l'updater dell'IDE. Dalla 0.0.23 in poi vale l'updater dell'IDE.
+**Aggiornamento alla 0.0.23 (una tantum).** Lo esegue ancora l'updater della versione installata (0.0.22 o precedente), che non ha questi controlli: lock tra le finestre, copia in `/tmp`, verifica della versione e log arrivano con la 0.0.23 e valgono dagli aggiornamenti successivi. Windows: chiudi le altre finestre di Ideal prima di installare. Linux pacman: installa la 0.0.23 a mano scaricando prima il file, `curl -fLO https://github.com/DamnedMe/Ideal/releases/download/v0.0.23/damned-ide-0.0.23.pacman`, poi `sudo pacman -U --overwrite '*' ./damned-ide-0.0.23.pacman`, e controlla con `pacman -Q damned-ide`. Non passare l'URL direttamente a `pacman -U`: per un URL vale `RemoteFileSigLevel` (firma obbligatoria) e il pacchetto non è firmato, quindi pacman fallisce cercando `….pacman.sig` (404); per un file locale vale `LocalFileSigLevel = Optional`, il default di Arch e CachyOS, ed è anche il modo in cui installa l'updater dell'IDE. Dalla 0.0.23 in poi vale l'updater dell'IDE.
 
 I pacchetti Linux dipendono solo da librerie presenti nei repository ufficiali della relativa distribuzione (per Arch: `gtk3`, `nss`, `libsecret`, `libxslt`, `minizip`, `libxtst`, `xdg-utils`, …).
 
@@ -239,10 +239,28 @@ npm run test:sql-playwright:report
 
 ---
 
+## 🔁 Da DamnedIDE a Ideal
+
+Il progetto si chiamava **DamnedIDE** (l'app companion **DamnedCloud**, ora **eco_**). Chi aveva già
+l'IDE installato riceve Ideal con l'aggiornamento automatico:
+
+- **impostazioni**: al primo avvio la cartella `DamnedIDE` dei dati utente viene spostata in `Ideal`
+  (connessioni, PAT, repository, telefoni associati restano);
+- **Windows**: l'installer di Ideal sostituisce DamnedIDE (stesso `appId`), con nuovo collegamento e
+  nuovo «Apri con Ideal»;
+- **Linux**: il pacchetto nativo resta `damned-ide` (così pacman/dpkg lo aggiornano), ma l'eseguibile è `ideal`;
+- **Linux e macOS**: la chiave API di Claude e i PAT sono cifrati con il portachiavi di sistema legato al
+  nome dell'app; se non vengono più letti, vanno reinseriti una volta;
+- **Azure SQL**: le nuove regole firewall si chiamano `Ideal_<pc>`; quelle `DamnedIDE_<pc>` si possono cancellare;
+- **MCP**: il server si chiama `ideal` (strumenti `mcp__ideal__*`): chi l'aveva aggiunto a mano come
+  `damnedide` può rifare `claude mcp add` dalle impostazioni.
+
+---
+
 ## 🧱 Struttura del progetto
 
 ```
-DamnedIDE/
+Ideal/
 ├── electron/                # processo main
 │   └── services/            # git · ado · sql · roslyn · process · terminal
 ├── ide-services/

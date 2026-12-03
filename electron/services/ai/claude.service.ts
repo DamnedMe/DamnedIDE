@@ -195,7 +195,7 @@ export class ClaudeService {
       try {
         proc = spawn(resolveCommand('claude'), args, {
           cwd: req.cwd || process.cwd(),
-          env: { ...process.env, CLAUDE_CODE_ENTRYPOINT: 'damnedide' },
+          env: { ...process.env, CLAUDE_CODE_ENTRYPOINT: 'ideal' },
           stdio: ['pipe', 'pipe', 'pipe'],
           windowsHide: true
         })

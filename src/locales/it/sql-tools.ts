@@ -131,7 +131,7 @@ export const IT: Record<string, string> = {
   'connection properties': 'proprietà della connessione',
   'connection string': 'stringa di connessione',
   'connect to server': 'connetti al server',
-  'database engine · damnedide': 'motore di database · damnedide',
+  'database engine · ideal': 'motore di database · ideal',
   'close this panel or dialog': 'chiudi questo pannello o la finestra',
   'server name': 'nome del server',
   'localhost · (localdb)\\MSSQLLocalDB · server\\instance': 'localhost · (localdb)\\MSSQLLocalDB · server\\istanza',

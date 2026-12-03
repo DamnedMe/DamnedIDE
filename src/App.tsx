@@ -231,7 +231,7 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // ─── DamnedCloud: mirror the desktop workspace to the remote bridge ────────
+  // ─── eco_: mirror the desktop workspace to the remote bridge ────────
   useEffect(() => {
     // the main window owns the mirror: a detached window would overwrite it with its own panel
     if (detachedPanel) return

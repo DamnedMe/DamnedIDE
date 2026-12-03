@@ -1,4 +1,4 @@
-const { SqlService, buildConnectionString, parseConnectionString } = require('C:/Users/loren/Documents/Projects/DamnedIDE/electron/services/sql/sql.service.ts')
+const { SqlService, buildConnectionString, parseConnectionString } = require('../electron/services/sql/sql.service.ts')
 
 let failures = 0
 const check = (name, cond, extra) => {

@@ -17,7 +17,7 @@ import { getTailscaleStatus, getLanIp, type TailscaleStatus } from './tailscale'
 import { onFsChanged } from '../watch/watch.service'
 
 /** Static GitHub Pages landing that offers the APK and the deep link. */
-const LANDING_BASE = 'https://damnedme.github.io/DamnedCloud/pair/'
+const LANDING_BASE = 'https://damnedme.github.io/ideal-eco/pair/'
 const DEFAULT_PORT = 8765
 
 export interface RemoteStatus {
@@ -44,7 +44,7 @@ export interface RemoteServiceDeps {
   diff: DiffService
   sql: SqlService
   release?: ReleaseService
-  /** DamnedCloud web build (resources/cloud-web), served by the bridge as the LAN webapp. */
+  /** eco_ web build (resources/cloud-web), served by the bridge as the LAN webapp. */
   webDir?: string
 }
 
@@ -58,7 +58,7 @@ interface ActiveConnection {
 }
 
 /**
- * Orchestrates the DamnedCloud remote bridge: device registry, pairing, the
+ * Orchestrates the eco_ remote bridge: device registry, pairing, the
  * WebSocket transport and the workspace mirror. Emits events the main process
  * forwards to the renderer (`pairing-request`, `pairing-resolved`, `log`, …).
  */

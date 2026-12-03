@@ -1,16 +1,19 @@
-// Builds the DamnedCloud web app into resources/cloud-web before packaging: the remote bridge
-// serves it as the LAN webapp (same port, same pairing as the APK). The DamnedCloud sources come
-// from DAMNEDCLOUD_DIR (CI checks the repository out there) or the sibling ../DamnedCloud folder.
+// Builds the eco_ web app into resources/cloud-web before packaging: the remote bridge
+// serves it as the LAN webapp (same port, same pairing as the APK). The eco_ sources come
+// from ECO_DIR (CI checks the repository out there) or a sibling ../ideal-eco folder
+// (../DamnedCloud, the clone's name before the rename, works too).
 // Without them the script exits 0 and the package simply ships no webapp.
 import { spawnSync } from 'child_process'
 import { existsSync, rmSync } from 'fs'
 import { join, resolve } from 'path'
 
-const source = resolve(process.env.DAMNEDCLOUD_DIR || join('..', 'DamnedCloud'))
+const source = resolve(process.env.ECO_DIR
+  || ['ideal-eco', 'DamnedCloud'].map(name => join('..', name)).find(dir => existsSync(join(dir, 'package.json')))
+  || join('..', 'ideal-eco'))
 const out = resolve('resources', 'cloud-web')
 
 if (!existsSync(join(source, 'package.json'))) {
-  console.warn(`[cloud-web] DamnedCloud non trovato in ${source}: il package non avrà la webapp LAN`)
+  console.warn(`[cloud-web] eco_ non trovato in ${source}: il package non avrà la webapp LAN`)
   process.exit(0)
 }
 

@@ -26,7 +26,7 @@ async function blockedAzureServer(page: Page) {
       await new Promise(resolve => setTimeout(resolve, 150))
       state.allowed = true
       return {
-        ruleName: 'DamnedIDE_PC', serverName: 'prod-azure-sql-dbserver', subscriptionId: 's', resourceGroup: 'rg',
+        ruleName: 'Ideal_PC', serverName: 'prod-azure-sql-dbserver', subscriptionId: 's', resourceGroup: 'rg',
         portalUrl: 'https://portal.azure.com/#resource/x/networking', via: 'browser'
       }
     }

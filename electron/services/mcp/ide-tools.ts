@@ -1,6 +1,6 @@
 // The Ideal features an agent sees as MCP tools: each tool is one command of the curated
 // remote surface (electron/services/remote/commands.ts), so scopes, sandbox and confirmations
-// are the ones the DamnedCloud phone already has. Pure data + argument mapping, no electron.
+// are the ones the eco_ phone already has. Pure data + argument mapping, no electron.
 import { isAbsolute, resolve } from 'path'
 
 export interface IdeTool {

@@ -55,7 +55,7 @@ export function McpServerPanel() {
 
   const auth = `Authorization: Bearer ${status.token}`
   const shownAuth = showToken ? auth : 'Authorization: Bearer ••••••••'
-  const addCommand = (header: string) => `claude mcp add --transport http damnedide ${status.url} --header "${header}"`
+  const addCommand = (header: string) => `claude mcp add --transport http ideal ${status.url} --header "${header}"`
   const portValue = Number(port)
   const portValid = Number.isInteger(portValue) && portValue >= 1024 && portValue <= 65535
   const allowed = status.tools.filter(tool => tool.allowed).length

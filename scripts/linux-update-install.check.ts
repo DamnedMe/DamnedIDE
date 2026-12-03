@@ -20,8 +20,11 @@ import {
 } from '../electron/services/update/linux-install.ts'
 import { createUpdateLog, formatLogLines, oldLogPath } from '../electron/services/update/update-log.ts'
 
-const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
-assert.equal(NATIVE_PACKAGE_NAME, pkg.name, 'the distro package is named after package.json')
+// electron-builder names the distro package after `extraMetadata.name` (kept `damned-ide`
+// through the rename to Ideal, so the installed package keeps upgrading in place)
+const builderYml = readFileSync(new URL('../electron-builder.yml', import.meta.url), 'utf8')
+const packagedName = /^extraMetadata:\s*\n\s+name:\s*(\S+)/m.exec(builderYml)?.[1]
+assert.equal(NATIVE_PACKAGE_NAME, packagedName, 'the distro package is named after extraMetadata.name')
 
 // ─── install command ───
 const staged = '/tmp/damned-ide-update-abc/damned-ide-0.0.23.pacman'
@@ -79,8 +82,8 @@ assert.equal(sameVersion('0.0.2', '0.0.22'), false)
 assert.equal(sameVersion('', '0.0.22'), false)
 
 // ─── feed / errors ───
-assert.equal(feedCarriesPackage([{ url: 'DamnedIDE-0.0.22.AppImage' }, { url: 'damned-ide-0.0.22.pacman' }], 'pacman'), true)
-assert.equal(feedCarriesPackage([{ url: 'DamnedIDE-0.0.22.AppImage' }], 'pacman'), false)
+assert.equal(feedCarriesPackage([{ url: 'Ideal-0.0.22.AppImage' }, { url: 'damned-ide-0.0.22.pacman' }], 'pacman'), true)
+assert.equal(feedCarriesPackage([{ url: 'Ideal-0.0.22.AppImage' }], 'pacman'), false)
 assert.equal(feedCarriesPackage(undefined, 'deb'), false)
 
 assert.equal(outputTail('a\n\nb\nc\nd\n', 2), 'c\nd')

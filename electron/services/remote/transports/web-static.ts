@@ -15,7 +15,7 @@ const TYPES: Record<string, string> = {
 }
 
 /**
- * Serves the DamnedCloud web build (the LAN webapp) from `root`: GET/HEAD only, nothing outside
+ * Serves the eco_ web build (the LAN webapp) from `root`: GET/HEAD only, nothing outside
  * `root`, unknown paths fall back to index.html. Returns false when there is nothing to serve
  * (no build shipped), so the caller answers as before.
  */

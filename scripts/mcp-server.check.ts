@@ -81,7 +81,7 @@ assert.equal(status.listening, true)
 const token = status.token
 assert.ok(token.length >= 32)
 const agent = JSON.parse(readFileSync(server.agentConfigFile, 'utf8'))
-assert.deepEqual(agent.mcpServers.damnedide, { type: 'http', url: `http://127.0.0.1:${port}/mcp`, headers: { Authorization: `Bearer ${token}` } })
+assert.deepEqual(agent.mcpServers.ideal, { type: 'http', url: `http://127.0.0.1:${port}/mcp`, headers: { Authorization: `Bearer ${token}` } })
 
 let seq = 0
 const post = async (body: unknown, headers: Record<string, string> = { Authorization: `Bearer ${token}` }) => {

@@ -52,7 +52,7 @@ function Step({ n, title, qr, qrLabel, children }: { n: number; title: string; q
 /**
  * Pairing in Accesso remoto: the Android app and the browser webapp, each with its own two steps.
  * Three QR codes: the APK download and the webapp address are fixed; the pairing one (the same for
- * both, `damnedcloud://pair?d=…`) is generated on demand and expires.
+ * both, `idealeco://pair?d=…`) is generated on demand and expires.
  */
 export function PairingCard({ status, pairing, secondsLeft, busy, onGenerate }: {
   status: RemoteStatus | null
